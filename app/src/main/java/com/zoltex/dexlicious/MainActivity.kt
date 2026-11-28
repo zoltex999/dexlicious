@@ -1,6 +1,8 @@
 package com.zoltex.dexlicious
 
+import android.content.Context
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
@@ -10,6 +12,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -23,12 +26,14 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,6 +48,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.zoltex.dexlicious.collection.CollectionScreen
 import com.zoltex.dexlicious.collection.CollectionViewModel
+import com.zoltex.dexlicious.data.ThemeMode
+import com.zoltex.dexlicious.onboarding.OnboardingScreen
 import com.zoltex.dexlicious.product.ManualEntryScreen
 import com.zoltex.dexlicious.product.PhotoCaptureScreen
 import com.zoltex.dexlicious.product.ProductScreen
@@ -56,8 +63,10 @@ import com.zoltex.dexlicious.ui.components.DexModal
 import com.zoltex.dexlicious.ui.components.FullButton
 import com.zoltex.dexlicious.ui.components.ProductPhoto
 import com.zoltex.dexlicious.ui.theme.LocalReduceMotion
+import com.zoltex.dexlicious.ui.theme.Palette
 import com.zoltex.dexlicious.ui.theme.Tokens
 import com.zoltex.dexlicious.ui.theme.Type
+import com.zoltex.dexlicious.widget.DexWidgets
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -88,12 +97,17 @@ class NavViewModel : ViewModel() {
 }
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
+        container.appScope.launch { DexWidgets.refresh(this@MainActivity) }
         val reduceMotion = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
         setContent {
             CompositionLocalProvider(LocalReduceMotion provides reduceMotion) {
@@ -110,9 +124,35 @@ private fun DexRoot() {
     val scanViewModel: ScanViewModel = viewModel(factory = ScanViewModel.Factory)
     val collectionViewModel: CollectionViewModel = viewModel(factory = CollectionViewModel.Factory)
 
+    val settings by context.container.settingsStore.settings.collectAsStateWithLifecycle(initialValue = null)
+    val systemDark = isSystemInDarkTheme()
+    val current = settings
+    val dark = when (current?.themeMode) {
+        ThemeMode.LIGHT -> false
+        ThemeMode.SYSTEM -> systemDark
+        else -> true
+    }
+    if (current != null) {
+        val palette = remember(current.accent, dark) { Palette.of(current.accent, dark) }
+        SideEffect { Tokens.palette = palette }
+        LaunchedEffect(dark) {
+            val bars = if (dark) {
+                SystemBarStyle.dark(Color.TRANSPARENT)
+            } else {
+                SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+            }
+            (context as? ComponentActivity)?.enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
+        }
+    }
+    var languageChosen by rememberSaveable { mutableStateOf(AppLocale.chosen(context) != null) }
+
     LaunchedEffect(Unit) {
         if (nav.startPage == null) {
-            nav.startPage = if (context.container.settingsStore.settings.first().openOnCamera) 0 else 1
+            nav.startPage = when ((context as? ComponentActivity)?.intent?.action) {
+                DexWidgets.ACTION_SCAN -> 0
+                DexWidgets.ACTION_COLLECTION -> 1
+                else -> if (context.container.settingsStore.settings.first().openOnCamera) 0 else 1
+            }
         }
     }
     val startPage = nav.startPage
@@ -121,7 +161,15 @@ private fun DexRoot() {
             .fillMaxSize()
             .background(Tokens.Bg),
     ) {
-        if (startPage != null) DexContent(nav, scanViewModel, collectionViewModel, startPage)
+        when {
+            current == null || Tokens.palette.dark != dark -> Unit
+            !languageChosen -> OnboardingScreen { tag ->
+                AppLocale.choose(context, tag)
+                languageChosen = true
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) (context as? ComponentActivity)?.recreate()
+            }
+            startPage != null -> DexContent(nav, scanViewModel, collectionViewModel, startPage)
+        }
     }
 }
 

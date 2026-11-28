@@ -17,13 +17,33 @@ android {
         applicationId = "com.zoltex.dexlicious"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+    }
+
+    androidResources {
+        generateLocaleConfig = true
+    }
+
+    val keystorePassword = providers.gradleProperty("DEX_KEYSTORE_PASSWORD").orNull
+    val keystoreFile = providers.gradleProperty("DEX_KEYSTORE_FILE").orNull
+        ?: "${System.getProperty("user.home")}/.android/dexlicious-release.jks"
+
+    signingConfigs {
+        if (keystorePassword != null) {
+            create("release") {
+                storeFile = file(keystoreFile)
+                storePassword = keystorePassword
+                keyAlias = providers.gradleProperty("DEX_KEY_ALIAS").orNull ?: "dexlicious"
+                keyPassword = keystorePassword
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 

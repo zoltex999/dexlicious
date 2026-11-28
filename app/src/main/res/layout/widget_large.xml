@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_dark"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="14dp">
+
+    <ImageView
+        android:id="@+id/widget_photo"
+        android:layout_width="92dp"
+        android:layout_height="92dp"
+        android:layout_marginEnd="14dp"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/widget_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/unbounded"
+            android:textColor="#FFA39890"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/widget_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/unbounded_black"
+            android:maxLines="2"
+            android:textColor="#FFF6EFE9"
+            android:textScaleX="1.15"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/widget_stars"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:letterSpacing="0.1"
+            android:textColor="#FFFFAE7A"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/widget_scan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/widget_button"
+            android:fontFamily="@font/unbounded_black"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:text="@string/scan"
+            android:textColor="#FF1E130B"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -59,7 +60,6 @@ import com.zoltex.dexlicious.ui.theme.Tokens
 import com.zoltex.dexlicious.ui.theme.Type
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 
 @Composable
 fun CollectionScreen(
@@ -277,7 +277,8 @@ private fun ProductCollection(
         )
     }
     if (layout == Layout.LIST) {
-        val formatter = remember { SimpleDateFormat("d MMM", Locale.FRENCH) }
+        val locale = LocalConfiguration.current.locales[0]
+        val formatter = remember(locale) { SimpleDateFormat("d MMM", locale) }
         LazyColumn(contentPadding = padding, modifier = Modifier.fillMaxSize()) {
             items(products, key = { it.id }, contentType = { "row" }) { product ->
                 Box {

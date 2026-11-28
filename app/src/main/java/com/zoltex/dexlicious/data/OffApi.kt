@@ -10,6 +10,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import java.io.IOException
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -32,7 +33,7 @@ class OffApi(userAgent: String = USER_AGENT) {
                     !response.isSuccessful -> OffResult.NotFound
                     else -> {
                         val body = withContext(Dispatchers.IO) { response.body.string() }
-                        OffParser.parse(barcode, body)
+                        OffParser.parse(barcode, body, Locale.getDefault().language)
                     }
                 }
             }
@@ -69,7 +70,7 @@ class OffApi(userAgent: String = USER_AGENT) {
     companion object {
         const val USER_AGENT = "Dexlicious/1.0 (github.com/zoltex999/dexlicious)"
         private const val BASE_URL = "https://world.openfoodfacts.org"
-        private const val FIELDS = "code,product_name,product_name_fr,brands,image_front_url,image_url,categories_tags"
+        private const val FIELDS = "code,product_name,product_name_fr,product_name_en,product_name_de,brands,image_front_url,image_url,categories_tags"
 
         fun isOffHost(host: String): Boolean = host == "openfoodfacts.org" || host.endsWith(".openfoodfacts.org")
     }

@@ -13,6 +13,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import java.util.Locale
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 object DexIcons {
     private fun circle(cx: Float, cy: Float, r: Float) =
@@ -68,13 +72,24 @@ object DexIcons {
     val Camera = icon("camera", paths = arrayOf("M4 8h3l2-3h6l2 3h3v11H4z", circle(12f, 13f, 3.5f)))
     val Up = icon("up", paths = arrayOf("M6 15l6-6 6 6"))
     val Scan = icon("scan", paths = arrayOf("M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M8 9v6M11 9v6M14 9v6M17 9v6"))
-    val Gear = icon(
-        "gear",
-        paths = arrayOf(
-            circle(12f, 12f, 3f),
-            "M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1",
-        ),
-    )
+    private fun gearOutline(teeth: Int = 8, outer: Float = 9.6f, inner: Float = 7.3f): String {
+        val step = 2 * PI / teeth
+        fun point(radius: Float, angle: Double) =
+            "${"%.2f".format(Locale.ROOT, 12 + radius * cos(angle))} ${"%.2f".format(Locale.ROOT, 12 + radius * sin(angle))}"
+        return buildString {
+            repeat(teeth) { i ->
+                val angle = i * step
+                append(if (i == 0) "M" else "L").append(point(inner, angle - 0.33))
+                append("L").append(point(outer, angle - 0.2))
+                append("L").append(point(outer, angle + 0.2))
+                append("L").append(point(inner, angle + 0.33))
+                append("A$inner $inner 0 0 1 ").append(point(inner, angle + step - 0.33))
+            }
+            append("Z")
+        }
+    }
+
+    val Gear = icon("gear", strokeWidth = 1.9f, paths = arrayOf(gearOutline(), circle(12f, 12f, 3.1f)))
     val Check = icon("check", paths = arrayOf("M5 12.5l4.5 4.5L19 7.5"))
     val Pen = icon("pen", paths = arrayOf("M4 20h4L19 9l-4-4L4 16z"))
     val WifiOff = icon(

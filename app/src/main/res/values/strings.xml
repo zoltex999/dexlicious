@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Dexlicious</string>
+    <string name="app_name" translatable="false">Dexlicious</string>
 
     <string name="cd_settings">Réglages</string>
     <string name="cd_torch">Lampe</string>
@@ -76,7 +76,7 @@
     <string name="open_on_camera">Ouvrir sur la caméra</string>
     <string name="clear_collection">Vider la collection</string>
     <string name="clear_confirm">Vider</string>
-    <string name="source">Open Food Facts</string>
+    <string name="source" translatable="false">Open Food Facts</string>
 
     <string name="milestone_reached">Palier atteint</string>
     <string name="next_milestone">Prochain palier : %1$d</string>
@@ -93,4 +93,20 @@
     <string name="camera_blocked">Caméra bloquée</string>
     <string name="allow_camera">Autoriser la caméra</string>
     <string name="see_collection">Voir ma collection</string>
+    <string name="language">Langue</string>
+    <string name="onboarding_title">Choisis ta langue pour commencer</string>
+    <string name="appearance_color">Couleur</string>
+    <string name="appearance_mode">Mode</string>
+    <string name="mode_dark">Sombre</string>
+    <string name="mode_light">Clair</string>
+    <string name="mode_system">Système</string>
+    <string name="accent_apricot">Abricot</string>
+    <string name="accent_mint">Menthe</string>
+    <string name="accent_raspberry">Framboise</string>
+    <string name="accent_blueberry">Myrtille</string>
+    <string name="widget_description">Ton compteur, ton dernier produit et un bouton pour scanner</string>
+    <string name="widget_empty">Scanne ton premier produit</string>
+    <string name="lang_fr" translatable="false">Français</string>
+    <string name="lang_en" translatable="false">English</string>
+    <string name="lang_de" translatable="false">Deutsch</string>
 </resources>

@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
@@ -58,7 +59,6 @@ import com.zoltex.dexlicious.ui.theme.Type
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 
 @Composable
 fun ProductScreen(
@@ -132,7 +132,8 @@ private fun ProductContent(
     var editTouched by remember { mutableStateOf(false) }
     val nameFocus = remember { FocusRequester() }
     val commentFocus = remember { FocusRequester() }
-    val dateFormat = remember { SimpleDateFormat("d MMM yyyy", Locale.FRENCH) }
+    val locale = LocalConfiguration.current.locales[0]
+    val dateFormat = remember(locale) { SimpleDateFormat("d MMM yyyy", locale) }
 
     BackHandler(enabled = editingName || editingComment) { focusManager.clearFocus() }
 

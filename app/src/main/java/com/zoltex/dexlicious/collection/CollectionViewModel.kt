@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.zoltex.dexlicious.DexApplication
+import com.zoltex.dexlicious.data.AccentColor
 import com.zoltex.dexlicious.data.CardSize
 import com.zoltex.dexlicious.data.Layout
 import com.zoltex.dexlicious.data.Product
@@ -15,6 +16,7 @@ import com.zoltex.dexlicious.data.ProductType
 import com.zoltex.dexlicious.data.Settings
 import com.zoltex.dexlicious.data.SettingsStore
 import com.zoltex.dexlicious.data.Taste
+import com.zoltex.dexlicious.data.ThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -144,6 +146,10 @@ class CollectionViewModel(
     fun setSound(value: Boolean) = viewModelScope.launch { settingsStore.setSound(value) }
 
     fun setOpenOnCamera(value: Boolean) = viewModelScope.launch { settingsStore.setOpenOnCamera(value) }
+
+    fun setAccent(value: AccentColor) = viewModelScope.launch { settingsStore.setAccent(value) }
+
+    fun setThemeMode(value: ThemeMode) = viewModelScope.launch { settingsStore.setThemeMode(value) }
 
     fun setRating(product: Product, rating: Int) = save(product.copy(rating = rating.coerceIn(1, 5)))
 

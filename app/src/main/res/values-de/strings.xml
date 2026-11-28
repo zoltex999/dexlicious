@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_settings">Einstellungen</string>
+    <string name="cd_torch">Taschenlampe</string>
+    <string name="cd_keyboard">Manuelle Eingabe</string>
+    <string name="cd_collection">Sammlung</string>
+    <string name="cd_back">Zurück</string>
+    <string name="cd_more">Weitere Optionen</string>
+    <string name="cd_filters">Filter</string>
+    <string name="cd_grid">Raster</string>
+    <string name="cd_list">Liste</string>
+    <string name="cd_comment">Kommentar</string>
+    <string name="cd_stars">%1$d von 5</string>
+    <string name="cd_shutter">Foto aufnehmen</string>
+    <string name="switch_on">An</string>
+    <string name="switch_off">Aus</string>
+
+    <string name="code_unreadable">Code nicht lesbar</string>
+
+    <string name="new_product">Neues Produkt</string>
+    <string name="take_photo">Foto aufnehmen</string>
+    <string name="hint_name">Name</string>
+    <string name="hint_brand">Marke</string>
+    <string name="type_drink">Getränk</string>
+    <string name="type_snack">Snack</string>
+    <string name="taste_sweet">Süß</string>
+    <string name="taste_salty">Salzig</string>
+    <string name="taste_none">Keins von beiden</string>
+    <string name="taste_sweet_lower">süß</string>
+    <string name="taste_salty_lower">salzig</string>
+    <string name="category_format">%1$s, %2$s</string>
+
+    <string name="discovered_one">entdeckt</string>
+    <string name="discovered_many">entdeckt</string>
+    <string name="progress_format">%1$d/%2$d</string>
+    <string name="products_one">%1$d Produkt</string>
+    <string name="products_many">%1$d Produkte</string>
+    <string name="search_hint">Suchen</string>
+    <string name="scan">Scannen</string>
+    <string name="brand_date">%1$s, %2$s</string>
+
+    <string name="added_on">Hinzugefügt am</string>
+    <string name="category">Kategorie</string>
+    <string name="menu_change_photo">Foto ändern</string>
+    <string name="menu_edit_name">Name und Marke bearbeiten</string>
+    <string name="menu_edit">Bearbeiten</string>
+    <string name="menu_delete">Löschen</string>
+
+    <string name="filters">Filter</string>
+    <string name="reset">Zurücksetzen</string>
+    <string name="filter_type">Art</string>
+    <string name="filter_drinks">Getränke</string>
+    <string name="filter_snacks">Snacks</string>
+    <string name="filter_taste">Geschmack</string>
+    <string name="filter_min_rating">Mindestbewertung</string>
+    <string name="filter_sort">Sortieren nach</string>
+    <string name="sort_recent">Neueste</string>
+    <string name="sort_oldest">Älteste</string>
+    <string name="sort_best">Am besten bewertet</string>
+    <string name="filter_brand">Marke</string>
+    <string name="show_one">%1$d Produkt anzeigen</string>
+    <string name="show_many">%1$d Produkte anzeigen</string>
+
+    <string name="settings">Einstellungen</string>
+    <string name="layout">Ansicht</string>
+    <string name="layout_grid">Raster</string>
+    <string name="layout_list">Liste</string>
+    <string name="card_size">Kartengröße</string>
+    <string name="size_small">Klein</string>
+    <string name="size_medium">Mittel</string>
+    <string name="size_large">Groß</string>
+    <string name="vibration">Vibration beim Scannen</string>
+    <string name="sound">Ton beim Scannen</string>
+    <string name="open_on_camera">Mit Kamera starten</string>
+    <string name="clear_collection">Sammlung leeren</string>
+    <string name="clear_confirm">Leeren</string>
+
+    <string name="milestone_reached">Meilenstein erreicht</string>
+    <string name="next_milestone">Nächster Meilenstein: %1$d</string>
+    <string name="continue_label">Weiter</string>
+
+    <string name="empty_dex">Dein Dex ist leer</string>
+
+    <string name="no_connection">Keine Verbindung</string>
+    <string name="manual_entry">Manuell eingeben</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="duplicate">Schon in deinem Dex</string>
+    <string name="unknown_product">Unbekanntes Produkt</string>
+    <string name="rescan">Erneut scannen</string>
+    <string name="camera_blocked">Kamera blockiert</string>
+    <string name="allow_camera">Kamera erlauben</string>
+    <string name="see_collection">Meine Sammlung ansehen</string>
+
+    <string name="language">Sprache</string>
+    <string name="onboarding_title">Wähle deine Sprache, um loszulegen</string>
+    <string name="appearance_color">Farbe</string>
+    <string name="appearance_mode">Modus</string>
+    <string name="mode_dark">Dunkel</string>
+    <string name="mode_light">Hell</string>
+    <string name="mode_system">System</string>
+    <string name="accent_apricot">Aprikose</string>
+    <string name="accent_mint">Minze</string>
+    <string name="accent_raspberry">Himbeere</string>
+    <string name="accent_blueberry">Heidelbeere</string>
+    <string name="widget_description">Dein Zähler, dein letztes Produkt und ein Scan-Button</string>
+    <string name="widget_empty">Scanne dein erstes Produkt</string>
+</resources>

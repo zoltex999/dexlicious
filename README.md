@@ -50,7 +50,25 @@ Sans câble : copie l'APK sur le téléphone, ouvre-le avec Mes fichiers et auto
 
 ## Signature
 
-L'APK est signé avec le keystore debug standard (`%USERPROFILE%\.android\debug.keystore`). Sauvegarde ce fichier : s'il change, une mise à jour demande de désinstaller l'app, ce qui efface toute la collection.
+L’APK debug est signé avec le keystore debug standard (`%USERPROFILE%\.android\debug.keystore`).
+
+L’APK release est signé avec ta propre clé, rangée hors du projet dans `%USERPROFILE%\.android\dexlicious-release.jks`. Crée-la une fois (keytool demande le mot de passe) :
+
+```powershell
+& "C:\Program Files\Eclipse Adoptium\jdk-21.0.12.8-hotspot\bin\keytool.exe" -genkeypair -keystore "$env:USERPROFILE\.android\dexlicious-release.jks" -alias dexlicious -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=Dexlicious"
+```
+
+Ajoute ensuite la ligne `DEX_KEYSTORE_PASSWORD=ton_mot_de_passe` dans `%USERPROFILE%\.gradle\gradle.properties` (jamais dans le projet), puis :
+
+```powershell
+.\gradlew.bat assembleRelease
+```
+
+Sauvegarde le fichier `.jks` et son mot de passe : sans eux, une mise à jour demande de désinstaller l’app, ce qui efface toute la collection. Augmente `versionCode` dans `app/build.gradle.kts` à chaque nouvelle version.
+
+## Langues, thèmes et widget
+
+L’app existe en français, anglais et allemand. La langue se choisit au premier lancement puis dans les réglages. Les réglages proposent aussi quatre couleurs d’accent et un mode sombre, clair ou système. Deux widgets d’écran d’accueil (4×2 et 2×2) affichent le compteur, le dernier produit et un bouton Scanner.
 
 ## Pile technique
 
@@ -60,4 +78,4 @@ La télémétrie de ML Kit est coupée dans le manifest (backend `datatransport`
 
 ## Licences
 
-Police Rubik : SIL Open Font License 1.1, copiée dans `app/src/main/assets/OFL.txt`. Données produits : Open Food Facts (ODbL).
+Police Unbounded : SIL Open Font License 1.1, copiée dans `app/src/main/assets/OFL.txt`. Données produits : Open Food Facts (ODbL).

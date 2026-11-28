@@ -7,9 +7,12 @@ import com.zoltex.dexlicious.data.OffApi
 import com.zoltex.dexlicious.data.PhotoStore
 import com.zoltex.dexlicious.data.ProductRepository
 import com.zoltex.dexlicious.data.SettingsStore
+import com.zoltex.dexlicious.widget.DexWidgets
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 class AppContainer(context: Context) {
@@ -28,6 +31,10 @@ class DexApplication : Application() {
         super.onCreate()
         container = AppContainer(this)
         container.appScope.launch { container.repository.prune() }
+        container.appScope.launch {
+            combine(container.repository.products, container.settingsStore.settings, ::Pair)
+                .collectLatest { (products, settings) -> DexWidgets.render(this@DexApplication, products, settings) }
+        }
     }
 }
 

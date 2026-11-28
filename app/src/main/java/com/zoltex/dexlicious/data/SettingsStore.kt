@@ -14,12 +14,23 @@ enum class Layout { GRID, LIST }
 
 enum class CardSize { SMALL, MEDIUM, LARGE }
 
+enum class AccentColor(val dark: Long, val light: Long) {
+    APRICOT(0xFFFFAE7A, 0xFFD9713A),
+    MINT(0xFF6FE0B2, 0xFF1F9E70),
+    RASPBERRY(0xFFFF85A8, 0xFFD23F6C),
+    BLUEBERRY(0xFF9DB0FF, 0xFF4A62D9),
+}
+
+enum class ThemeMode { DARK, LIGHT, SYSTEM }
+
 data class Settings(
     val layout: Layout = Layout.GRID,
     val cardSize: CardSize = CardSize.MEDIUM,
     val vibration: Boolean = true,
     val sound: Boolean = false,
     val openOnCamera: Boolean = true,
+    val accent: AccentColor = AccentColor.APRICOT,
+    val themeMode: ThemeMode = ThemeMode.DARK,
 )
 
 private val Context.dataStore by preferencesDataStore(name = "settings")
@@ -59,6 +70,10 @@ class SettingsStore(context: Context) {
 
     suspend fun setOpenOnCamera(enabled: Boolean) = store.edit { it[OPEN_ON_CAMERA] = enabled }
 
+    suspend fun setAccent(accent: AccentColor) = store.edit { it[ACCENT] = accent.name }
+
+    suspend fun setThemeMode(mode: ThemeMode) = store.edit { it[THEME_MODE] = mode.name }
+
     private fun Preferences.toSettings(): Settings {
         val defaults = Settings()
         return Settings(
@@ -67,6 +82,8 @@ class SettingsStore(context: Context) {
             vibration = this[VIBRATION] ?: defaults.vibration,
             sound = this[SOUND] ?: defaults.sound,
             openOnCamera = this[OPEN_ON_CAMERA] ?: defaults.openOnCamera,
+            accent = this[ACCENT]?.let { runCatching { AccentColor.valueOf(it) }.getOrNull() } ?: defaults.accent,
+            themeMode = this[THEME_MODE]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: defaults.themeMode,
         )
     }
 
@@ -77,5 +94,7 @@ class SettingsStore(context: Context) {
         val VIBRATION = booleanPreferencesKey("vibration")
         val SOUND = booleanPreferencesKey("sound")
         val OPEN_ON_CAMERA = booleanPreferencesKey("openOnCamera")
+        val ACCENT = stringPreferencesKey("accent")
+        val THEME_MODE = stringPreferencesKey("themeMode")
     }
 }

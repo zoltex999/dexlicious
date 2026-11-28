@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_torch">Flashlight</string>
+    <string name="cd_keyboard">Manual entry</string>
+    <string name="cd_collection">Collection</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_more">More options</string>
+    <string name="cd_filters">Filters</string>
+    <string name="cd_grid">Grid</string>
+    <string name="cd_list">List</string>
+    <string name="cd_comment">Comment</string>
+    <string name="cd_stars">%1$d out of 5</string>
+    <string name="cd_shutter">Take the photo</string>
+    <string name="switch_on">On</string>
+    <string name="switch_off">Off</string>
+
+    <string name="code_unreadable">Unreadable code</string>
+
+    <string name="new_product">New product</string>
+    <string name="take_photo">Take a photo</string>
+    <string name="hint_name">Name</string>
+    <string name="hint_brand">Brand</string>
+    <string name="type_drink">Drink</string>
+    <string name="type_snack">Snack</string>
+    <string name="taste_sweet">Sweet</string>
+    <string name="taste_salty">Salty</string>
+    <string name="taste_none">Neither</string>
+    <string name="taste_sweet_lower">sweet</string>
+    <string name="taste_salty_lower">salty</string>
+    <string name="category_format">%1$s, %2$s</string>
+
+    <string name="discovered_one">discovered</string>
+    <string name="discovered_many">discovered</string>
+    <string name="progress_format">%1$d/%2$d</string>
+    <string name="products_one">%1$d product</string>
+    <string name="products_many">%1$d products</string>
+    <string name="search_hint">Search</string>
+    <string name="scan">Scan</string>
+    <string name="brand_date">%1$s, %2$s</string>
+
+    <string name="added_on">Added on</string>
+    <string name="category">Category</string>
+    <string name="menu_change_photo">Change photo</string>
+    <string name="menu_edit_name">Edit name and brand</string>
+    <string name="menu_edit">Edit</string>
+    <string name="menu_delete">Delete</string>
+
+    <string name="filters">Filters</string>
+    <string name="reset">Reset</string>
+    <string name="filter_type">Type</string>
+    <string name="filter_drinks">Drinks</string>
+    <string name="filter_snacks">Snacks</string>
+    <string name="filter_taste">Taste</string>
+    <string name="filter_min_rating">Minimum rating</string>
+    <string name="filter_sort">Sort by</string>
+    <string name="sort_recent">Newest</string>
+    <string name="sort_oldest">Oldest</string>
+    <string name="sort_best">Top rated</string>
+    <string name="filter_brand">Brand</string>
+    <string name="show_one">Show %1$d product</string>
+    <string name="show_many">Show %1$d products</string>
+
+    <string name="settings">Settings</string>
+    <string name="layout">Layout</string>
+    <string name="layout_grid">Grid</string>
+    <string name="layout_list">List</string>
+    <string name="card_size">Card size</string>
+    <string name="size_small">Small</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_large">Large</string>
+    <string name="vibration">Vibrate on scan</string>
+    <string name="sound">Sound on scan</string>
+    <string name="open_on_camera">Open on camera</string>
+    <string name="clear_collection">Clear collection</string>
+    <string name="clear_confirm">Clear</string>
+
+    <string name="milestone_reached">Milestone reached</string>
+    <string name="next_milestone">Next milestone: %1$d</string>
+    <string name="continue_label">Continue</string>
+
+    <string name="empty_dex">Your dex is empty</string>
+
+    <string name="no_connection">No connection</string>
+    <string name="manual_entry">Enter manually</string>
+    <string name="cancel">Cancel</string>
+    <string name="duplicate">Already in your dex</string>
+    <string name="unknown_product">Unknown product</string>
+    <string name="rescan">Scan again</string>
+    <string name="camera_blocked">Camera blocked</string>
+    <string name="allow_camera">Allow camera</string>
+    <string name="see_collection">See my collection</string>
+
+    <string name="language">Language</string>
+    <string name="onboarding_title">Pick your language to get started</string>
+    <string name="appearance_color">Color</string>
+    <string name="appearance_mode">Mode</string>
+    <string name="mode_dark">Dark</string>
+    <string name="mode_light">Light</string>
+    <string name="mode_system">System</string>
+    <string name="accent_apricot">Apricot</string>
+    <string name="accent_mint">Mint</string>
+    <string name="accent_raspberry">Raspberry</string>
+    <string name="accent_blueberry">Blueberry</string>
+    <string name="widget_description">Your count, your latest product and a scan button</string>
+    <string name="widget_empty">Scan your first product</string>
+</resources>

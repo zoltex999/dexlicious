@@ -15,6 +15,8 @@ data class OffProduct(
     val code: String? = null,
     @SerialName("product_name") val productName: String? = null,
     @SerialName("product_name_fr") val productNameFr: String? = null,
+    @SerialName("product_name_en") val productNameEn: String? = null,
+    @SerialName("product_name_de") val productNameDe: String? = null,
     val brands: String? = null,
     @SerialName("image_front_url") val imageFrontUrl: String? = null,
     @SerialName("image_url") val imageUrl: String? = null,
@@ -43,16 +45,23 @@ object OffParser {
         explicitNulls = false
     }
 
-    fun parse(barcode: String, body: String): OffResult {
+    fun parse(barcode: String, body: String, language: String = "fr"): OffResult {
         val response = runCatching { json.decodeFromString(OffResponse.serializer(), body) }.getOrNull()
             ?: return OffResult.NotFound
         val product = response.product
         if (response.status != 1 || product == null) return OffResult.NotFound
-        return OffResult.Found(product.toFound(barcode))
+        return OffResult.Found(product.toFound(barcode, language))
     }
 
-    fun OffProduct.toFound(barcode: String): OffFound {
-        val name = productNameFr?.trim().takeUnless { it.isNullOrEmpty() } ?: productName?.trim().orEmpty()
+    private fun OffProduct.toFound(barcode: String, language: String): OffFound {
+        val localized = when (language) {
+            "en" -> productNameEn
+            "de" -> productNameDe
+            else -> productNameFr
+        }
+        val name = listOf(localized, productName, productNameFr, productNameEn, productNameDe)
+            .firstNotNullOfOrNull { it?.trim()?.takeIf(String::isNotEmpty) }
+            .orEmpty()
         val brand = brands?.split(",")?.firstOrNull()?.trim().orEmpty()
         val image = imageFrontUrl?.takeIf { it.isNotBlank() } ?: imageUrl?.takeIf { it.isNotBlank() }
         return OffFound(

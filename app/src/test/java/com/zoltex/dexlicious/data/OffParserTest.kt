@@ -43,6 +43,14 @@ class OffParserTest {
     }
 
     @Test
+    fun picksNameInAppLanguage() {
+        val body = """{"status":1,"product":{"product_name":"Ice Tea","product_name_fr":"Thé glacé","product_name_de":"Eistee","categories_tags":[]}}"""
+        assertEquals("Eistee", (OffParser.parse("1", body, "de") as OffResult.Found).product.name)
+        assertEquals("Thé glacé", (OffParser.parse("1", body, "fr") as OffResult.Found).product.name)
+        assertEquals("Ice Tea", (OffParser.parse("1", body, "en") as OffResult.Found).product.name)
+    }
+
+    @Test
     fun parsesNotFound() {
         assertEquals(OffResult.NotFound, OffParser.parse("00000017", fixture("not_found.json")))
     }
