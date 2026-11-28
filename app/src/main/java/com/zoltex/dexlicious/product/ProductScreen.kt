@@ -311,7 +311,7 @@ private fun MetaRow(label: String, value: String, accent: Boolean = false, onCli
             value,
             style = Type.BodySmall.copy(
                 color = if (accent) Tokens.Accent else Tokens.Ink,
-                fontWeight = if (accent) FontWeight.Bold else FontWeight.Normal,
+                fontWeight = if (accent) FontWeight.ExtraBold else FontWeight.Medium,
                 textAlign = TextAlign.End,
             ),
         )

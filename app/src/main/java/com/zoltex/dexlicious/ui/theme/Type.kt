@@ -17,7 +17,6 @@ private fun unbounded(weight: FontWeight) = Font(
 )
 
 val Unbounded = FontFamily(
-    unbounded(FontWeight.Normal),
     unbounded(FontWeight.Medium),
     unbounded(FontWeight.SemiBold),
     unbounded(FontWeight.Bold),
@@ -33,14 +32,14 @@ object Type {
 
     val ScreenTitle get() = display.copy(fontSize = 21.sp, lineHeight = 25.sp)
     val ProductName get() = display.copy(fontSize = 19.sp, lineHeight = 24.sp)
-    val Header get() = base.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold)
+    val Header get() = base.copy(fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
     val Heading get() = display.copy(fontSize = 15.sp)
-    val Body get() = base.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal, lineHeight = 20.sp)
-    val BodySmall get() = base.copy(fontSize = 12.sp, fontWeight = FontWeight.Normal, lineHeight = 18.sp)
-    val Label get() = base.copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Tokens.Muted)
-    val Toggle get() = base.copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+    val Body get() = base.copy(fontSize = 13.sp, fontWeight = FontWeight.Medium, lineHeight = 20.sp)
+    val BodySmall get() = base.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium, lineHeight = 18.sp)
+    val Label get() = base.copy(fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Tokens.Muted)
+    val Toggle get() = base.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold)
     val Button get() = display.copy(fontSize = 13.sp, letterSpacing = 0.em)
-    val CardName get() = base.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold, lineHeight = 16.sp)
+    val CardName get() = base.copy(fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 16.sp)
     val Dex get() = display.copy(color = Tokens.Accent, fontFeatureSettings = "tnum", letterSpacing = 0.em)
     val Medal get() = Dex.copy(fontSize = 56.sp, lineHeight = 60.sp)
 }

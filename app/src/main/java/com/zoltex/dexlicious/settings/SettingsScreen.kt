@@ -54,9 +54,9 @@ import com.zoltex.dexlicious.ui.components.DexModal
 import com.zoltex.dexlicious.ui.components.FullButton
 import com.zoltex.dexlicious.ui.components.IconSquare
 import com.zoltex.dexlicious.ui.components.LabeledGroup
+import com.zoltex.dexlicious.ui.components.SegmentOption
+import com.zoltex.dexlicious.ui.components.SlidingSegment
 import com.zoltex.dexlicious.ui.components.SwitchRow
-import com.zoltex.dexlicious.ui.components.ToggleGrid
-import com.zoltex.dexlicious.ui.components.ToggleItem
 import com.zoltex.dexlicious.ui.components.pressable
 import com.zoltex.dexlicious.ui.theme.Tokens
 import com.zoltex.dexlicious.ui.theme.Type
@@ -98,53 +98,50 @@ fun SettingsScreen(viewModel: CollectionViewModel, onBack: () -> Unit, onCleared
                     .padding(top = 6.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(Tokens.Gap),
             ) {
-                LabeledGroup(stringResource(R.string.layout)) {
-                    ToggleGrid(
+                LabeledGroup(stringResource(R.string.appearance_mode)) {
+                    val modes = listOf(ThemeMode.DARK, ThemeMode.LIGHT, ThemeMode.SYSTEM)
+                    SlidingSegment(
                         listOf(
-                            ToggleItem(stringResource(R.string.layout_grid), settings.layout == Layout.GRID) {
-                                viewModel.setLayout(Layout.GRID)
-                            },
-                            ToggleItem(stringResource(R.string.layout_list), settings.layout == Layout.LIST) {
-                                viewModel.setLayout(Layout.LIST)
-                            },
+                            SegmentOption(stringResource(R.string.mode_dark), DexIcons.Moon),
+                            SegmentOption(stringResource(R.string.mode_light), DexIcons.Sun),
+                            SegmentOption(stringResource(R.string.mode_system), DexIcons.Auto),
                         ),
-                    )
-                }
-                LabeledGroup(stringResource(R.string.card_size)) {
-                    ToggleGrid(
-                        listOf(
-                            ToggleItem(stringResource(R.string.size_small), settings.cardSize == CardSize.SMALL) {
-                                viewModel.setCardSize(CardSize.SMALL)
-                            },
-                            ToggleItem(stringResource(R.string.size_medium), settings.cardSize == CardSize.MEDIUM) {
-                                viewModel.setCardSize(CardSize.MEDIUM)
-                            },
-                            ToggleItem(stringResource(R.string.size_large), settings.cardSize == CardSize.LARGE) {
-                                viewModel.setCardSize(CardSize.LARGE)
-                            },
-                        ),
+                        selected = modes.indexOf(settings.themeMode),
+                        onSelect = { viewModel.setThemeMode(modes[it]) },
                     )
                 }
                 LabeledGroup(stringResource(R.string.appearance_color)) {
                     AccentPicker(settings.accent, viewModel::setAccent)
                 }
-                LabeledGroup(stringResource(R.string.appearance_mode)) {
-                    ToggleGrid(
-                        listOf(
-                            ThemeMode.DARK to R.string.mode_dark,
-                            ThemeMode.LIGHT to R.string.mode_light,
-                            ThemeMode.SYSTEM to R.string.mode_system,
-                        ).map { (mode, label) ->
-                            ToggleItem(stringResource(label), settings.themeMode == mode) { viewModel.setThemeMode(mode) }
-                        },
-                    )
-                }
                 LabeledGroup(stringResource(R.string.language)) {
                     val current = LocalConfiguration.current.locales[0].language
-                    ToggleGrid(
-                        AppLocale.supported.map { tag ->
-                            ToggleItem(languageName(tag), current == tag) { switchLanguage(context, tag) }
-                        },
+                    SlidingSegment(
+                        AppLocale.supported.map { tag -> SegmentOption(languageName(tag), flag = tag) },
+                        selected = AppLocale.supported.indexOf(current).coerceAtLeast(0),
+                        onSelect = { switchLanguage(context, AppLocale.supported[it]) },
+                    )
+                }
+                LabeledGroup(stringResource(R.string.layout)) {
+                    val layouts = listOf(Layout.GRID, Layout.LIST)
+                    SlidingSegment(
+                        listOf(
+                            SegmentOption(stringResource(R.string.layout_grid), DexIcons.Grid),
+                            SegmentOption(stringResource(R.string.layout_list), DexIcons.Rows),
+                        ),
+                        selected = layouts.indexOf(settings.layout),
+                        onSelect = { viewModel.setLayout(layouts[it]) },
+                    )
+                }
+                LabeledGroup(stringResource(R.string.card_size)) {
+                    val sizes = listOf(CardSize.SMALL, CardSize.MEDIUM, CardSize.LARGE)
+                    SlidingSegment(
+                        listOf(
+                            SegmentOption(stringResource(R.string.size_small), DexIcons.CardsSmall),
+                            SegmentOption(stringResource(R.string.size_medium), DexIcons.CardsMedium),
+                            SegmentOption(stringResource(R.string.size_large), DexIcons.CardsLarge),
+                        ),
+                        selected = sizes.indexOf(settings.cardSize),
+                        onSelect = { viewModel.setCardSize(sizes[it]) },
                     )
                 }
                 val shape = RoundedCornerShape(Tokens.RadiusCard)

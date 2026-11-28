@@ -90,6 +90,23 @@ object DexIcons {
     }
 
     val Gear = icon("gear", strokeWidth = 1.9f, paths = arrayOf(gearOutline(), circle(12f, 12f, 3.1f)))
+    val Moon = icon("moon", fills = listOf("M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"))
+    val Sun = icon(
+        "sun",
+        strokeWidth = 2.2f,
+        fills = listOf(circle(12f, 12f, 4.3f)),
+        paths = arrayOf("M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"),
+    )
+    val Auto = icon("auto", strokeWidth = 2.2f, fills = listOf("M12 3.7a8.3 8.3 0 0 0 0 16.6z"), paths = arrayOf(circle(12f, 12f, 8.3f)))
+    val CardsSmall = icon(
+        "cards_small",
+        fills = listOf(3f, 9.5f, 16f).flatMap { y -> listOf(3f, 9.5f, 16f).map { x -> rect(x, y, 5f, 5f, 1.4f) } },
+    )
+    val CardsMedium = icon(
+        "cards_medium",
+        fills = listOf(3f, 13f).flatMap { y -> listOf(3f, 13f).map { x -> rect(x, y, 8f, 8f, 2f) } },
+    )
+    val CardsLarge = icon("cards_large", fills = listOf(rect(3f, 3f, 18f, 18f, 4f)))
     val Check = icon("check", paths = arrayOf("M5 12.5l4.5 4.5L19 7.5"))
     val Pen = icon("pen", paths = arrayOf("M4 20h4L19 9l-4-4L4 16z"))
     val WifiOff = icon(

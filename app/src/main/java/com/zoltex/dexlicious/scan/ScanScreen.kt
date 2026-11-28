@@ -351,7 +351,7 @@ private fun Viewfinder(unreadable: Boolean) {
                 stringResource(R.string.code_unreadable),
                 style = Type.BodySmall.copy(
                     color = Color.White,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
                     shadow = Shadow(Color.Black.copy(alpha = 0.7f), blurRadius = 12f),
                 ),

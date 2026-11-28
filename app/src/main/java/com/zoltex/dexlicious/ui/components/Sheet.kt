@@ -158,7 +158,7 @@ fun DexMenu(
                     item.label,
                     style = Type.Body.copy(
                         color = if (item.danger) Tokens.Danger else Tokens.Ink,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                     ),
                     modifier = Modifier
                         .fillMaxWidth()
