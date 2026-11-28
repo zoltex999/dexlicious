@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dexlicious</string>
+
+    <string name="cd_settings">Réglages</string>
+    <string name="cd_torch">Lampe</string>
+    <string name="cd_keyboard">Saisie manuelle</string>
+    <string name="cd_collection">Collection</string>
+    <string name="cd_back">Retour</string>
+    <string name="cd_more">Plus d’options</string>
+    <string name="cd_filters">Filtres</string>
+    <string name="cd_grid">Grille</string>
+    <string name="cd_list">Liste</string>
+    <string name="cd_comment">Commentaire</string>
+    <string name="cd_stars">%1$d sur 5</string>
+    <string name="cd_shutter">Prendre la photo</string>
+    <string name="switch_on">Activé</string>
+    <string name="switch_off">Désactivé</string>
+
+    <string name="code_unreadable">Code illisible</string>
+
+    <string name="new_product">Nouveau produit</string>
+    <string name="take_photo">Prendre une photo</string>
+    <string name="hint_name">Nom</string>
+    <string name="hint_brand">Marque</string>
+    <string name="type_drink">Boisson</string>
+    <string name="type_snack">Snack</string>
+    <string name="taste_sweet">Sucré</string>
+    <string name="taste_salty">Salé</string>
+    <string name="taste_none">Aucun des deux</string>
+    <string name="taste_sweet_lower">sucré</string>
+    <string name="taste_salty_lower">salé</string>
+    <string name="category_format">%1$s, %2$s</string>
+
+    <string name="discovered_one">découvert</string>
+    <string name="discovered_many">découverts</string>
+    <string name="progress_format">%1$d/%2$d</string>
+    <string name="products_one">%1$d produit</string>
+    <string name="products_many">%1$d produits</string>
+    <string name="search_hint">Chercher</string>
+    <string name="scan">Scanner</string>
+    <string name="brand_date">%1$s, %2$s</string>
+
+    <string name="added_on">Ajouté le</string>
+    <string name="category">Catégorie</string>
+    <string name="menu_change_photo">Changer la photo</string>
+    <string name="menu_edit_name">Modifier nom et marque</string>
+    <string name="menu_edit">Modifier</string>
+    <string name="menu_delete">Supprimer</string>
+
+    <string name="filters">Filtres</string>
+    <string name="reset">Réinitialiser</string>
+    <string name="filter_type">Type</string>
+    <string name="filter_drinks">Boissons</string>
+    <string name="filter_snacks">Snacks</string>
+    <string name="filter_taste">Goût</string>
+    <string name="filter_min_rating">Note minimum</string>
+    <string name="filter_sort">Trier par</string>
+    <string name="sort_recent">Plus récents</string>
+    <string name="sort_oldest">Plus anciens</string>
+    <string name="sort_best">Mieux notés</string>
+    <string name="filter_brand">Marque</string>
+    <string name="show_one">Voir %1$d produit</string>
+    <string name="show_many">Voir %1$d produits</string>
+
+    <string name="settings">Réglages</string>
+    <string name="layout">Disposition</string>
+    <string name="layout_grid">Grille</string>
+    <string name="layout_list">Liste</string>
+    <string name="card_size">Taille des cartes</string>
+    <string name="size_small">Petites</string>
+    <string name="size_medium">Moyennes</string>
+    <string name="size_large">Grandes</string>
+    <string name="vibration">Vibration au scan</string>
+    <string name="sound">Son au scan</string>
+    <string name="open_on_camera">Ouvrir sur la caméra</string>
+    <string name="clear_collection">Vider la collection</string>
+    <string name="clear_confirm">Vider</string>
+    <string name="source">Open Food Facts</string>
+
+    <string name="milestone_reached">Palier atteint</string>
+    <string name="next_milestone">Prochain palier : %1$d</string>
+    <string name="continue_label">Continuer</string>
+
+    <string name="empty_dex">Ton dex est vide</string>
+
+    <string name="no_connection">Pas de connexion</string>
+    <string name="manual_entry">Saisir à la main</string>
+    <string name="cancel">Annuler</string>
+    <string name="duplicate">Déjà dans ton dex</string>
+    <string name="unknown_product">Produit inconnu</string>
+    <string name="rescan">Rescanner</string>
+    <string name="camera_blocked">Caméra bloquée</string>
+    <string name="allow_camera">Autoriser la caméra</string>
+    <string name="see_collection">Voir ma collection</string>
+</resources>
