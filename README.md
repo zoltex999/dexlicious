@@ -17,6 +17,10 @@ Chaque produit scanné est identifié par son code-barres, noté, puis ajouté �
 
 <br>
 
+<a href="https://github.com/zoltex999/dexlicious/releases/latest/download/Dexlicious.apk"><img src="docs/install.svg" width="300" alt="Installer Dexlicious"></a>
+
+<br>
+
 https://github.com/user-attachments/assets/5860652c-4266-4fdd-88cf-42f66d252e00
 
 </div>
@@ -45,7 +49,7 @@ Aucun compte, aucune publicité, aucune télémétrie : celle de ML Kit est dés
 
 ## Installation
 
-1. Télécharger `Dexlicious-1.3.apk` depuis la [dernière release](https://github.com/zoltex999/dexlicious/releases/latest) sur le téléphone (Android 8 ou plus récent).
+1. Télécharger `Dexlicious.apk` depuis la [dernière release](https://github.com/zoltex999/dexlicious/releases/latest) sur le téléphone (Android 8 ou plus récent).
 2. Ouvrir le fichier et autoriser l'installation quand Android le demande.
 3. Choisir la langue, puis autoriser la caméra au premier scan.
 
