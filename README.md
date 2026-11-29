@@ -1,86 +1,56 @@
+<div align="center">
+
+<img src="docs/icon.svg" width="96" alt="Icône Dexlicious">
+
 # Dexlicious
 
-Le Pokédex de tout ce que tu manges et bois. Tu scannes un code-barres, la fiche se remplit avec Open Food Facts, tu donnes une note de 1 à 5 étoiles et le produit entre dans ta collection avec un numéro de dex.
+**Le Pokédex de tout ce que tu manges et bois.**
 
-Gratuit, sans pub, sans compte. Tout reste sur le téléphone. Le seul appel réseau va à l'API publique Open Food Facts au moment d'un scan (fiche et photo du produit).
+Scanne un code-barres, note le produit de 1 à 5 étoiles, et il rejoint ta collection avec son numéro de dex. Gratuit, sans pub, sans compte : tout reste sur ton téléphone.
 
-## Prérequis
+![Version](https://img.shields.io/badge/version-1.3-FFAE7A)
+![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-UI-4285F4?logo=jetpackcompose&logoColor=white)
+![Open Food Facts](https://img.shields.io/badge/données-Open%20Food%20Facts-FF8714)
 
-- JDK 17 ou plus (testé avec Temurin 21)
-- SDK Android avec la plateforme 37.2 (`platforms;android-37.2`)
-- `adb` (platform-tools)
+</div>
 
-Si ta variable `JAVA_HOME` pointe vers un JDK absent, corrige-la le temps de la session :
+---
 
-```powershell
-$env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-21.0.12.8-hotspot"
-```
+## Pourquoi
 
-Le fichier `local.properties` (non versionné) indique le SDK :
+Les applis de nutrition comptent tes calories. Dexlicious, elle, collectionne : chaque chips, soda ou snack testé devient une carte numérotée (#001, #002…), comme un dex qu'on complète.
 
-```
-sdk.dir=C\:\\Users\\<utilisateur>\\AppData\\Local\\Android\\Sdk
-```
+## Fonctionnalités
 
-## Commandes
+- 📷 **Scan instantané** : ML Kit lit le code-barres hors ligne, Open Food Facts remplit le nom, la marque et la photo.
+- ⭐ **Note et commentaire** : 1 à 5 étoiles, un mot sur le goût, boisson ou snack, sucré ou salé.
+- 🗂️ **Ta collection** : en grille ou en liste, trois tailles de cartes, recherche et filtres par type, goût, note et marque.
+- 🏆 **Paliers** : 10, 25, 50, 100… une petite fête à chaque cap.
+- ✍️ **Saisie manuelle** : un produit sans code-barres ou inconnu d'Open Food Facts ? Prends ta photo et remplis la fiche.
+- 🎨 **À ton goût** : quatre couleurs (abricot, menthe, framboise, myrtille), mode sombre, clair ou système.
+- 🌍 **Trois langues** : français, anglais, allemand, choisies au premier lancement.
+- 🧩 **Widgets** : ton compteur et ton dernier produit sur l'écran d'accueil, avec un bouton Scanner.
 
-```powershell
-.\gradlew.bat testDebugUnitTest
-```
+## Vie privée
 
-```powershell
-.\gradlew.bat lintDebug
-```
+Aucun compte, aucune pub, aucune télémétrie (celle de ML Kit est coupée). Le seul appel réseau part vers l'API publique d'Open Food Facts au moment d'un scan. Permissions : caméra, internet, vibration.
+
+## Compiler
+
+JDK 17+ et le SDK Android 37.2.
 
 ```powershell
 .\gradlew.bat assembleDebug
 ```
 
-L'APK est produit dans `app\build\outputs\apk\debug\app-debug.apk`.
-
-## Installer sur le téléphone
-
-Avec un câble USB, une fois le débogage USB activé :
-
 ```powershell
-adb devices; adb install -r app\build\outputs\apk\debug\app-debug.apk
+adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
-Sans câble : copie l'APK sur le téléphone, ouvre-le avec Mes fichiers et autorise l'installation d'applis inconnues pour Mes fichiers.
-
-## Signature
-
-L’APK debug est signé avec le keystore debug standard (`%USERPROFILE%\.android\debug.keystore`).
-
-L’APK release est signé avec ta propre clé, rangée hors du projet dans `%USERPROFILE%\.keystores\dexlicious-release.jks`. Crée-la une fois (keytool demande le mot de passe) :
-
-```powershell
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.keystores" | Out-Null; & "C:\Program Files\Eclipse Adoptium\jdk-21.0.12.8-hotspot\bin\keytool.exe" -genkeypair -v -keystore "$env:USERPROFILE\.keystores\dexlicious-release.jks" -alias dexlicious -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Zoltex"
-```
-
-Copie ensuite `keystore.properties.example` en `keystore.properties` à la racine du projet (ignoré par git) et remplis le chemin, l’alias et le mot de passe. Sans ce fichier, `assembleRelease` échoue avec un message clair au lieu de signer avec la clé debug.
-
-```powershell
-.\gradlew.bat assembleRelease
-```
-
-Pour que les mises à jour s’installent par-dessus sans perdre la collection :
-
-- garde le même `applicationId` (`com.zoltex.dexlicious`) ;
-- signe toujours avec la même clé : sauvegarde le `.jks` et son mot de passe ;
-- augmente `versionCode` dans `app/build.gradle.kts` à chaque version ;
-- si la base Room change, monte sa version et ajoute une migration explicite (le schéma exporté est dans `app/schemas`).
-
-## Langues, thèmes et widget
-
-L’app existe en français, anglais et allemand. La langue se choisit au premier lancement puis dans les réglages. Les réglages proposent aussi quatre couleurs d’accent et un mode sombre, clair ou système. Deux widgets d’écran d’accueil (4×2 et 2×2) affichent le compteur, le dernier produit et un bouton Scanner.
-
-## Pile technique
-
-Kotlin, Jetpack Compose, CameraX, ML Kit Barcode Scanning (modèle embarqué), Room, DataStore, OkHttp, kotlinx.serialization, Coil. Un seul module `:app`, MVVM avec injection manuelle (`AppContainer`).
-
-La télémétrie de ML Kit est coupée dans le manifest (backend `datatransport` retiré), et l'APK ne demande que les permissions `CAMERA`, `INTERNET` et `VIBRATE`.
+Pour un APK release : copie `keystore.properties.example` en `keystore.properties` (ignoré par git) et indique ta clé. Sans ce fichier, `assembleRelease` refuse de signer. Garde toujours la même clé et augmente `versionCode` : les mises à jour s'installent alors par-dessus sans perdre la collection.
 
 ## Licences
 
-Police Unbounded : SIL Open Font License 1.1, copiée dans `app/src/main/assets/OFL.txt`. Données produits : Open Food Facts (ODbL).
+Police [Unbounded](app/src/main/assets/OFL.txt) sous SIL Open Font License 1.1. Données produits © Open Food Facts, sous ODbL.
