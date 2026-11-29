@@ -14,6 +14,10 @@ Chaque produit scanné est identifié par son code-barres, noté, puis ajouté �
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-UI-4285F4?logo=jetpackcompose&logoColor=white)
 ![Open Food Facts](https://img.shields.io/badge/données-Open%20Food%20Facts-FF8714)
 
+<br>
+
+<a href="docs/demo.mp4"><img src="docs/demo.jpg" width="720" alt="Vidéo de présentation de Dexlicious"></a>
+
 </div>
 
 ---
