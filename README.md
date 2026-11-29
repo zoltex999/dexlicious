@@ -13,6 +13,7 @@ Chaque produit scanné est identifié par son code-barres, noté, puis ajouté �
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-UI-4285F4?logo=jetpackcompose&logoColor=white)
 ![Open Food Facts](https://img.shields.io/badge/données-Open%20Food%20Facts-FF8714)
+[![Licence](https://img.shields.io/badge/licence-PolyForm%20NC-lightgrey)](LICENSE.md)
 
 <br>
 
@@ -69,5 +70,7 @@ Pour un APK release, copier `keystore.properties.example` en `keystore.propertie
 Kotlin, Jetpack Compose, CameraX, ML Kit Barcode Scanning, Room, DataStore, OkHttp, kotlinx.serialization, Coil.
 
 ## Licences
+
+Code sous [PolyForm Noncommercial 1.0.0](LICENSE.md) : libre de l'étudier, le modifier et le redistribuer, sauf pour un usage commercial.
 
 Police [Unbounded](app/src/main/assets/OFL.txt) sous SIL Open Font License 1.1. Données produits © Open Food Facts, sous licence ODbL.
