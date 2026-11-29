@@ -36,7 +36,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -265,10 +264,9 @@ private fun ProductCollection(
     var menuFor by remember { mutableStateOf<Long?>(null) }
     val menu: @Composable (Product) -> Unit = { product ->
         DexMenu(
-            expanded = menuFor == product.id,
+            expanded = true,
             onDismiss = { menuFor = null },
             alignment = Alignment.Center,
-            offset = IntOffset(0, 0),
             items = listOf(
                 MenuItem(stringResource(R.string.menu_edit)) { onEdit(product.id) },
                 MenuItem(stringResource(R.string.menu_change_photo)) { onChangePhoto(product.id) },
@@ -289,7 +287,7 @@ private fun ProductCollection(
                         stringResource(R.string.brand_date, product.brand, date)
                     }
                     ProductRow(product, subtitle, onClick = { onOpen(product.id) }, onLongClick = { menuFor = product.id })
-                    menu(product)
+                    if (menuFor == product.id) menu(product)
                 }
             }
         }
@@ -310,7 +308,7 @@ private fun ProductCollection(
             items(products, key = { it.id }, contentType = { "card" }) { product ->
                 Box {
                     ProductCard(product, cardSize, onClick = { onOpen(product.id) }, onLongClick = { menuFor = product.id })
-                    menu(product)
+                    if (menuFor == product.id) menu(product)
                 }
             }
         }

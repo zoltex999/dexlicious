@@ -13,6 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 class AppContainer(context: Context) {
@@ -32,7 +33,13 @@ class DexApplication : Application() {
         container = AppContainer(this)
         container.appScope.launch { container.repository.prune() }
         container.appScope.launch {
-            combine(container.repository.products, container.settingsStore.settings, ::Pair)
+            combine(container.repository.products, container.settingsStore.settings, container.photoStore.version, ::Triple)
+                .distinctUntilChanged { old, new ->
+                    old.second == new.second &&
+                        old.third == new.third &&
+                        old.first.size == new.first.size &&
+                        old.first.maxByOrNull { it.addedAt } == new.first.maxByOrNull { it.addedAt }
+                }
                 .collectLatest { (products, settings) -> DexWidgets.render(this@DexApplication, products, settings) }
         }
     }

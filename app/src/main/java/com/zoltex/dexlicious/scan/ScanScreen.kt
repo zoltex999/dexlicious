@@ -1,11 +1,7 @@
 package com.zoltex.dexlicious.scan
 
 import android.Manifest
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
 import android.util.Size
@@ -26,7 +22,6 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +29,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -47,12 +43,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -66,13 +64,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import com.zoltex.dexlicious.R
+import com.zoltex.dexlicious.findActivity
+import com.zoltex.dexlicious.hasCameraPermission
 import com.zoltex.dexlicious.ui.components.AddedBanner
 import com.zoltex.dexlicious.ui.components.ButtonStyle
 import com.zoltex.dexlicious.ui.components.DexIcon
@@ -84,8 +83,8 @@ import com.zoltex.dexlicious.ui.components.pressable
 import com.zoltex.dexlicious.ui.theme.LocalReduceMotion
 import com.zoltex.dexlicious.ui.theme.Tokens
 import com.zoltex.dexlicious.ui.theme.Type
-import kotlinx.coroutines.awaitCancellation
 import java.util.concurrent.Executors
+import kotlinx.coroutines.awaitCancellation
 
 @Composable
 fun ScanScreen(
@@ -144,7 +143,7 @@ fun ScanScreen(
         DisposableEffect(analyzer) { onDispose { analyzer.close() } }
         ScannerCamera(active = active, torch = state.torch, analyzer = analyzer)
 
-        Viewfinder(unreadable = state.unreadable)
+        Viewfinder(unreadable = state.unreadable, animate = active)
 
         Row(
             Modifier
@@ -289,7 +288,7 @@ private fun ScannerCamera(active: Boolean, torch: Boolean, analyzer: BarcodeAnal
 }
 
 @Composable
-private fun Viewfinder(unreadable: Boolean) {
+private fun Viewfinder(unreadable: Boolean, animate: Boolean) {
     val reduceMotion = LocalReduceMotion.current
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val top = maxHeight * 0.44f - 70.dp
@@ -300,51 +299,56 @@ private fun Viewfinder(unreadable: Boolean) {
                 .size(width = 220.dp, height = 140.dp),
         ) {
             val color = if (unreadable) Tokens.Danger else Tokens.Accent
-            val progress = if (reduceMotion || unreadable) {
-                0.5f
+            val still = remember { mutableFloatStateOf(0.5f) }
+            val progress = if (!animate || reduceMotion || unreadable) {
+                still
             } else {
-                val transition = rememberInfiniteTransition(label = "scan")
-                val value by transition.animateFloat(
+                rememberInfiniteTransition(label = "scan").animateFloat(
                     initialValue = 0.12f,
                     targetValue = 0.88f,
                     animationSpec = infiniteRepeatable(tween(2200, easing = LinearEasing), RepeatMode.Reverse),
                     label = "scanLine",
                 )
-                value
             }
-            Canvas(Modifier.fillMaxSize()) {
-                val stroke = 3.dp.toPx()
-                val half = stroke / 2f
-                val radius = 20.dp.toPx()
-                val arm = 44.dp.toPx()
-                val w = size.width
-                val h = size.height
-                val path = Path().apply {
-                    moveTo(half, arm)
-                    lineTo(half, radius)
-                    quadraticTo(half, half, radius, half)
-                    lineTo(arm, half)
-                    moveTo(w - arm, half)
-                    lineTo(w - radius, half)
-                    quadraticTo(w - half, half, w - half, radius)
-                    lineTo(w - half, arm)
-                    moveTo(w - half, h - arm)
-                    lineTo(w - half, h - radius)
-                    quadraticTo(w - half, h - half, w - radius, h - half)
-                    lineTo(w - arm, h - half)
-                    moveTo(arm, h - half)
-                    lineTo(radius, h - half)
-                    quadraticTo(half, h - half, half, h - radius)
-                    lineTo(half, h - arm)
-                }
-                drawPath(path, color, style = Stroke(width = stroke, cap = StrokeCap.Round))
-                if (!unreadable) {
-                    val y = h * progress
-                    val inset = 14.dp.toPx()
-                    drawLine(Tokens.Accent.copy(alpha = 0.22f), Offset(inset, y), Offset(w - inset, y), 10.dp.toPx(), StrokeCap.Round)
-                    drawLine(Tokens.Accent, Offset(inset, y), Offset(w - inset, y), 2.dp.toPx(), StrokeCap.Round)
-                }
-            }
+            Spacer(
+                Modifier
+                    .fillMaxSize()
+                    .drawWithCache {
+                        val stroke = 3.dp.toPx()
+                        val half = stroke / 2f
+                        val radius = 20.dp.toPx()
+                        val arm = 44.dp.toPx()
+                        val inset = 14.dp.toPx()
+                        val w = size.width
+                        val h = size.height
+                        val corners = Path().apply {
+                            moveTo(half, arm)
+                            lineTo(half, radius)
+                            quadraticTo(half, half, radius, half)
+                            lineTo(arm, half)
+                            moveTo(w - arm, half)
+                            lineTo(w - radius, half)
+                            quadraticTo(w - half, half, w - half, radius)
+                            lineTo(w - half, arm)
+                            moveTo(w - half, h - arm)
+                            lineTo(w - half, h - radius)
+                            quadraticTo(w - half, h - half, w - radius, h - half)
+                            lineTo(w - arm, h - half)
+                            moveTo(arm, h - half)
+                            lineTo(radius, h - half)
+                            quadraticTo(half, h - half, half, h - radius)
+                            lineTo(half, h - arm)
+                        }
+                        onDrawBehind {
+                            drawPath(corners, color, style = Stroke(width = stroke, cap = StrokeCap.Round))
+                            if (!unreadable) {
+                                val y = h * progress.value
+                                drawLine(Tokens.Accent.copy(alpha = 0.22f), Offset(inset, y), Offset(w - inset, y), 10.dp.toPx(), StrokeCap.Round)
+                                drawLine(Tokens.Accent, Offset(inset, y), Offset(w - inset, y), 2.dp.toPx(), StrokeCap.Round)
+                            }
+                        }
+                    },
+            )
         }
         if (unreadable) {
             BasicText(
@@ -389,13 +393,4 @@ private fun CameraBlocked(onAllow: () -> Unit, onOpenCollection: () -> Unit) {
         FullButton(stringResource(R.string.allow_camera), onAllow)
         FullButton(stringResource(R.string.see_collection), onOpenCollection, ButtonStyle.Ghost)
     }
-}
-
-private fun Context.hasCameraPermission() =
-    ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
-
-private tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
 }

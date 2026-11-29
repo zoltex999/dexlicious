@@ -1,7 +1,6 @@
 package com.zoltex.dexlicious.product
 
 import android.Manifest
-import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Matrix
 import android.util.Size
@@ -28,6 +27,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,20 +43,18 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.zoltex.dexlicious.R
+import com.zoltex.dexlicious.hasCameraPermission
 import com.zoltex.dexlicious.ui.components.DexIcons
 import com.zoltex.dexlicious.ui.components.OverlayIconButton
 import com.zoltex.dexlicious.ui.components.pressable
+import java.util.concurrent.Executors
 import kotlinx.coroutines.awaitCancellation
 
 @Composable
 fun PhotoCaptureScreen(onCaptured: (Bitmap) -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
-    var granted by remember {
-        mutableStateOf(
-            ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED,
-        )
-    }
+    var granted by remember { mutableStateOf(context.hasCameraPermission()) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         granted = it
         if (!it) onBack()
@@ -72,6 +70,8 @@ fun PhotoCaptureScreen(onCaptured: (Bitmap) -> Unit, onBack: () -> Unit) {
     }
     var capture by remember { mutableStateOf<ImageCapture?>(null) }
     var busy by remember { mutableStateOf(false) }
+    val decoder = remember { Executors.newSingleThreadExecutor() }
+    DisposableEffect(decoder) { onDispose { decoder.shutdown() } }
 
     LaunchedEffect(granted) {
         if (!granted) return@LaunchedEffect
@@ -124,17 +124,20 @@ fun PhotoCaptureScreen(onCaptured: (Bitmap) -> Unit, onBack: () -> Unit) {
                 .pressable(enabled = capture != null && !busy, label = stringResource(R.string.cd_shutter)) {
                     val imageCapture = capture ?: return@pressable
                     busy = true
+                    val main = ContextCompat.getMainExecutor(context)
                     imageCapture.takePicture(
-                        ContextCompat.getMainExecutor(context),
+                        decoder,
                         object : ImageCapture.OnImageCapturedCallback() {
                             override fun onCaptureSuccess(image: ImageProxy) {
                                 val bitmap = image.use { it.toUprightBitmap() }
-                                busy = false
-                                onCaptured(bitmap)
+                                main.execute {
+                                    busy = false
+                                    onCaptured(bitmap)
+                                }
                             }
 
                             override fun onError(exception: ImageCaptureException) {
-                                busy = false
+                                main.execute { busy = false }
                             }
                         },
                     )

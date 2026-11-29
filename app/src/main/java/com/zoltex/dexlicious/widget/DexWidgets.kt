@@ -144,6 +144,7 @@ object DexWidgets {
         val output = createBitmap(THUMB_SIZE, THUMB_SIZE)
         val radius = THUMB_SIZE / 6f
         Canvas(output).drawRoundRect(RectF(0f, 0f, THUMB_SIZE.toFloat(), THUMB_SIZE.toFloat()), radius, radius, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader })
+        source.recycle()
         return output
     }
 }

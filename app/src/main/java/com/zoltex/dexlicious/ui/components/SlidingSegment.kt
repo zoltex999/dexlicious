@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.zoltex.dexlicious.ui.theme.LocalReduceMotion
 import com.zoltex.dexlicious.ui.theme.Tokens
@@ -66,7 +67,7 @@ fun SlidingSegment(options: List<SegmentOption>, selected: Int, onSelect: (Int) 
             )
             Box(
                 Modifier
-                    .offset(x = offset)
+                    .offset { IntOffset(offset.roundToPx(), 0) }
                     .width(slot)
                     .fillMaxHeight()
                     .background(Tokens.Accent, CircleShape),
