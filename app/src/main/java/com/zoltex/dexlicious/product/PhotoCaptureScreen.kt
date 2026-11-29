@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -70,8 +69,6 @@ fun PhotoCaptureScreen(onCaptured: (Bitmap) -> Unit, onBack: () -> Unit) {
     }
     var capture by remember { mutableStateOf<ImageCapture?>(null) }
     var busy by remember { mutableStateOf(false) }
-    val decoder = remember { Executors.newSingleThreadExecutor() }
-    DisposableEffect(decoder) { onDispose { decoder.shutdown() } }
 
     LaunchedEffect(granted) {
         if (!granted) return@LaunchedEffect
@@ -126,7 +123,7 @@ fun PhotoCaptureScreen(onCaptured: (Bitmap) -> Unit, onBack: () -> Unit) {
                     busy = true
                     val main = ContextCompat.getMainExecutor(context)
                     imageCapture.takePicture(
-                        decoder,
+                        photoDecoder,
                         object : ImageCapture.OnImageCapturedCallback() {
                             override fun onCaptureSuccess(image: ImageProxy) {
                                 val bitmap = image.use { it.toUprightBitmap() }
@@ -145,6 +142,8 @@ fun PhotoCaptureScreen(onCaptured: (Bitmap) -> Unit, onBack: () -> Unit) {
         )
     }
 }
+
+private val photoDecoder = Executors.newSingleThreadExecutor()
 
 private fun ImageProxy.toUprightBitmap(): Bitmap {
     val source = toBitmap()
