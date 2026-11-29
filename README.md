@@ -17,7 +17,7 @@ Chaque produit scanné est identifié par son code-barres, noté, puis ajouté �
 
 <br>
 
-<a href="https://github.com/zoltex999/dexlicious/releases/latest/download/Dexlicious.apk"><img src="docs/install.svg" width="300" alt="Installer Dexlicious"></a>
+<a href="https://github.com/zoltex999/dexlicious/releases/latest/download/Dexlicious.apk"><img src="docs/install.svg" width="350" alt="Installer Dexlicious"></a>
 
 <br>
 
