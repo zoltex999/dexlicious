@@ -21,20 +21,20 @@ Chaque produit scanné est identifié par son code-barres, noté, puis ajouté �
 ## Fonctionnalités
 
 <table>
-<tr><td width="40" align="center"><img src="docs/icons/scan.svg" width="20" alt=""></td><td><b>Scan</b><br>Lecture du code-barres hors ligne avec ML Kit. Nom, marque et photo sont récupérés depuis Open Food Facts.</td></tr>
-<tr><td width="40" align="center"><img src="docs/icons/star.svg" width="20" alt=""></td><td><b>Notation</b><br>Note de 1 à 5 étoiles, commentaire, type (boisson ou snack) et goût (sucré ou salé).</td></tr>
-<tr><td width="40" align="center"><img src="docs/icons/grid.svg" width="20" alt=""></td><td><b>Collection</b><br>Chaque produit reçoit un numéro de dex. Affichage en grille ou en liste, trois tailles de cartes.</td></tr>
-<tr><td width="40" align="center"><img src="docs/icons/filter.svg" width="20" alt=""></td><td><b>Recherche et filtres</b><br>Par nom, type, goût, note minimale et marque, avec plusieurs ordres de tri.</td></tr>
-<tr><td width="40" align="center"><img src="docs/icons/medal.svg" width="20" alt=""></td><td><b>Paliers</b><br>Un palier est signalé à 10, 25, 50 et 100 produits, puis à chaque centaine.</td></tr>
-<tr><td width="40" align="center"><img src="docs/icons/pen.svg" width="20" alt=""></td><td><b>Saisie manuelle</b><br>Pour un produit sans code-barres ou absent d'Open Food Facts, avec photo prise dans l'app.</td></tr>
-<tr><td width="40" align="center"><img src="docs/icons/theme.svg" width="20" alt=""></td><td><b>Apparence</b><br>Quatre couleurs d'accent et un mode sombre, clair ou système.</td></tr>
-<tr><td width="40" align="center"><img src="docs/icons/globe.svg" width="20" alt=""></td><td><b>Langues</b><br>Français, anglais et allemand, choisis au premier lancement puis dans les réglages.</td></tr>
-<tr><td width="40" align="center"><img src="docs/icons/widget.svg" width="20" alt=""></td><td><b>Widgets</b><br>Deux widgets d'écran d'accueil : compteur, dernier produit et accès direct au scan.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/scan.svg" width="32" alt=""></td><td><b>Scan</b><br>Lecture du code-barres hors ligne avec ML Kit. Nom, marque et photo sont récupérés depuis Open Food Facts.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/star.svg" width="32" alt=""></td><td><b>Notation</b><br>Note de 1 à 5 étoiles, commentaire, type (boisson ou snack) et goût (sucré ou salé).</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/grid.svg" width="32" alt=""></td><td><b>Collection</b><br>Chaque produit reçoit un numéro de dex. Affichage en grille ou en liste, trois tailles de cartes.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/filter.svg" width="32" alt=""></td><td><b>Recherche et filtres</b><br>Par nom, type, goût, note minimale et marque, avec plusieurs ordres de tri.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/medal.svg" width="32" alt=""></td><td><b>Paliers</b><br>Un palier est signalé à 10, 25, 50 et 100 produits, puis à chaque centaine.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/pen.svg" width="32" alt=""></td><td><b>Saisie manuelle</b><br>Pour un produit sans code-barres ou absent d'Open Food Facts, avec photo prise dans l'app.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/theme.svg" width="32" alt=""></td><td><b>Apparence</b><br>Quatre couleurs d'accent et un mode sombre, clair ou système.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/globe.svg" width="32" alt=""></td><td><b>Langues</b><br>Français, anglais et allemand, choisis au premier lancement puis dans les réglages.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/widget.svg" width="32" alt=""></td><td><b>Widgets</b><br>Deux widgets d'écran d'accueil : compteur, dernier produit et accès direct au scan.</td></tr>
 </table>
 
 ## Confidentialité
 
-<img src="docs/icons/lock.svg" width="20" alt="" align="left">
+<img src="docs/icons/lock.svg" width="32" alt="" align="left">
 
 Aucun compte, aucune publicité, aucune télémétrie : celle de ML Kit est désactivée. Le seul appel réseau est adressé à l'API publique d'Open Food Facts lors d'un scan. Permissions demandées : caméra, internet et vibration.
 
