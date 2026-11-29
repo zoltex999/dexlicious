@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -17,33 +19,41 @@ android {
         applicationId = "com.zoltex.dexlicious"
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
 
     androidResources {
         generateLocaleConfig = true
     }
 
-    val keystorePassword = providers.gradleProperty("DEX_KEYSTORE_PASSWORD").orNull
-    val keystoreFile = providers.gradleProperty("DEX_KEYSTORE_FILE").orNull
-        ?: "${System.getProperty("user.home")}/.android/dexlicious-release.jks"
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
+    val keystoreProperties = Properties()
+    val keystorePropertiesFile = rootProject.file("keystore.properties")
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.inputStream().use(keystoreProperties::load)
+    }
 
     signingConfigs {
-        if (keystorePassword != null) {
-            create("release") {
-                storeFile = file(keystoreFile)
-                storePassword = keystorePassword
-                keyAlias = providers.gradleProperty("DEX_KEY_ALIAS").orNull ?: "dexlicious"
-                keyPassword = keystorePassword
-            }
+        create("release") {
+            keystoreProperties.getProperty("storeFile")?.let { storeFile = file(it) }
+            storePassword = keystoreProperties.getProperty("storePassword")
+            keyAlias = keystoreProperties.getProperty("keyAlias")
+            keyPassword = keystoreProperties.getProperty("keyPassword")
         }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
-            signingConfig = signingConfigs.findByName("release")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 
@@ -64,6 +74,26 @@ android {
 
 ksp {
     arg("room.generateKotlin", "true")
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
+val releaseSigning = android.signingConfigs.getByName("release")
+val keystoreProblem = when {
+    !rootProject.file("keystore.properties").exists() -> "keystore.properties introuvable à la racine du projet"
+    releaseSigning.storeFile?.exists() != true -> "le keystore indiqué par storeFile dans keystore.properties est introuvable"
+    releaseSigning.storePassword.isNullOrBlank() || releaseSigning.keyPassword.isNullOrBlank() -> "storePassword ou keyPassword est vide dans keystore.properties"
+    releaseSigning.keyAlias.isNullOrBlank() -> "keyAlias est vide dans keystore.properties"
+    else -> null
+}
+val checkReleaseKeystore = tasks.register("checkReleaseKeystore") {
+    doLast {
+        if (keystoreProblem != null) {
+            throw GradleException("Signature release impossible : $keystoreProblem. Copie keystore.properties.example en keystore.properties et remplis-le. Le build release ne se signe jamais avec la clé debug.")
+        }
+    }
+}
+tasks.configureEach {
+    if (name == "preReleaseBuild") dependsOn(checkReleaseKeystore)
 }
 
 dependencies {
@@ -86,5 +116,6 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.coil.compose)
+    implementation(libs.androidx.profileinstaller)
     testImplementation(libs.junit)
 }

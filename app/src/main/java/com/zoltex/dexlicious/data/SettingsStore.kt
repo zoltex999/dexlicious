@@ -35,6 +35,15 @@ data class Settings(
 
 private val Context.dataStore by preferencesDataStore(name = "settings")
 
+private val NEXT_DEX = intPreferencesKey("nextDex")
+private val LAYOUT = stringPreferencesKey("layout")
+private val CARD_SIZE = stringPreferencesKey("cardSize")
+private val VIBRATION = booleanPreferencesKey("vibration")
+private val SOUND = booleanPreferencesKey("sound")
+private val OPEN_ON_CAMERA = booleanPreferencesKey("openOnCamera")
+private val ACCENT = stringPreferencesKey("accent")
+private val THEME_MODE = stringPreferencesKey("themeMode")
+
 class SettingsStore(context: Context) {
     private val store = context.applicationContext.dataStore
 
@@ -73,28 +82,20 @@ class SettingsStore(context: Context) {
     suspend fun setAccent(accent: AccentColor) = store.edit { it[ACCENT] = accent.name }
 
     suspend fun setThemeMode(mode: ThemeMode) = store.edit { it[THEME_MODE] = mode.name }
-
-    private fun Preferences.toSettings(): Settings {
-        val defaults = Settings()
-        return Settings(
-            layout = this[LAYOUT]?.let { runCatching { Layout.valueOf(it) }.getOrNull() } ?: defaults.layout,
-            cardSize = this[CARD_SIZE]?.let { runCatching { CardSize.valueOf(it) }.getOrNull() } ?: defaults.cardSize,
-            vibration = this[VIBRATION] ?: defaults.vibration,
-            sound = this[SOUND] ?: defaults.sound,
-            openOnCamera = this[OPEN_ON_CAMERA] ?: defaults.openOnCamera,
-            accent = this[ACCENT]?.let { runCatching { AccentColor.valueOf(it) }.getOrNull() } ?: defaults.accent,
-            themeMode = this[THEME_MODE]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: defaults.themeMode,
-        )
-    }
-
-    private companion object {
-        val NEXT_DEX = intPreferencesKey("nextDex")
-        val LAYOUT = stringPreferencesKey("layout")
-        val CARD_SIZE = stringPreferencesKey("cardSize")
-        val VIBRATION = booleanPreferencesKey("vibration")
-        val SOUND = booleanPreferencesKey("sound")
-        val OPEN_ON_CAMERA = booleanPreferencesKey("openOnCamera")
-        val ACCENT = stringPreferencesKey("accent")
-        val THEME_MODE = stringPreferencesKey("themeMode")
-    }
 }
+
+internal fun Preferences.toSettings(): Settings {
+    val defaults = Settings()
+    return Settings(
+        layout = this[LAYOUT].toEnum(defaults.layout),
+        cardSize = this[CARD_SIZE].toEnum(defaults.cardSize),
+        vibration = this[VIBRATION] ?: defaults.vibration,
+        sound = this[SOUND] ?: defaults.sound,
+        openOnCamera = this[OPEN_ON_CAMERA] ?: defaults.openOnCamera,
+        accent = this[ACCENT].toEnum(defaults.accent),
+        themeMode = this[THEME_MODE].toEnum(defaults.themeMode),
+    )
+}
+
+private inline fun <reified T : Enum<T>> String?.toEnum(default: T): T =
+    enumValues<T>().firstOrNull { it.name == this } ?: default
