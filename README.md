@@ -4,9 +4,9 @@
 
 # Dexlicious
 
-**Le Pokédex de tout ce que tu manges et bois.**
+**Collection personnelle des aliments et boissons scannés, pour Android.**
 
-Scanne un code-barres, note le produit de 1 à 5 étoiles, et il rejoint ta collection avec son numéro de dex. Gratuit, sans pub, sans compte : tout reste sur ton téléphone.
+Chaque produit scanné est identifié par son code-barres, noté, puis ajouté à une collection numérotée. Sans compte, sans publicité : les données restent sur l'appareil.
 
 ![Version](https://img.shields.io/badge/version-1.3-FFAE7A)
 ![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
@@ -18,28 +18,29 @@ Scanne un code-barres, note le produit de 1 à 5 étoiles, et il rejoint ta coll
 
 ---
 
-## Pourquoi
-
-Les applis de nutrition comptent tes calories. Dexlicious, elle, collectionne : chaque chips, soda ou snack testé devient une carte numérotée (#001, #002…), comme un dex qu'on complète.
-
 ## Fonctionnalités
 
-- 📷 **Scan instantané** : ML Kit lit le code-barres hors ligne, Open Food Facts remplit le nom, la marque et la photo.
-- ⭐ **Note et commentaire** : 1 à 5 étoiles, un mot sur le goût, boisson ou snack, sucré ou salé.
-- 🗂️ **Ta collection** : en grille ou en liste, trois tailles de cartes, recherche et filtres par type, goût, note et marque.
-- 🏆 **Paliers** : 10, 25, 50, 100… une petite fête à chaque cap.
-- ✍️ **Saisie manuelle** : un produit sans code-barres ou inconnu d'Open Food Facts ? Prends ta photo et remplis la fiche.
-- 🎨 **À ton goût** : quatre couleurs (abricot, menthe, framboise, myrtille), mode sombre, clair ou système.
-- 🌍 **Trois langues** : français, anglais, allemand, choisies au premier lancement.
-- 🧩 **Widgets** : ton compteur et ton dernier produit sur l'écran d'accueil, avec un bouton Scanner.
+<table>
+<tr><td width="40" align="center"><img src="docs/icons/scan.svg" width="20" alt=""></td><td><b>Scan</b><br>Lecture du code-barres hors ligne avec ML Kit. Nom, marque et photo sont récupérés depuis Open Food Facts.</td></tr>
+<tr><td width="40" align="center"><img src="docs/icons/star.svg" width="20" alt=""></td><td><b>Notation</b><br>Note de 1 à 5 étoiles, commentaire, type (boisson ou snack) et goût (sucré ou salé).</td></tr>
+<tr><td width="40" align="center"><img src="docs/icons/grid.svg" width="20" alt=""></td><td><b>Collection</b><br>Chaque produit reçoit un numéro de dex. Affichage en grille ou en liste, trois tailles de cartes.</td></tr>
+<tr><td width="40" align="center"><img src="docs/icons/filter.svg" width="20" alt=""></td><td><b>Recherche et filtres</b><br>Par nom, type, goût, note minimale et marque, avec plusieurs ordres de tri.</td></tr>
+<tr><td width="40" align="center"><img src="docs/icons/medal.svg" width="20" alt=""></td><td><b>Paliers</b><br>Un palier est signalé à 10, 25, 50 et 100 produits, puis à chaque centaine.</td></tr>
+<tr><td width="40" align="center"><img src="docs/icons/pen.svg" width="20" alt=""></td><td><b>Saisie manuelle</b><br>Pour un produit sans code-barres ou absent d'Open Food Facts, avec photo prise dans l'app.</td></tr>
+<tr><td width="40" align="center"><img src="docs/icons/theme.svg" width="20" alt=""></td><td><b>Apparence</b><br>Quatre couleurs d'accent et un mode sombre, clair ou système.</td></tr>
+<tr><td width="40" align="center"><img src="docs/icons/globe.svg" width="20" alt=""></td><td><b>Langues</b><br>Français, anglais et allemand, choisis au premier lancement puis dans les réglages.</td></tr>
+<tr><td width="40" align="center"><img src="docs/icons/widget.svg" width="20" alt=""></td><td><b>Widgets</b><br>Deux widgets d'écran d'accueil : compteur, dernier produit et accès direct au scan.</td></tr>
+</table>
 
-## Vie privée
+## Confidentialité
 
-Aucun compte, aucune pub, aucune télémétrie (celle de ML Kit est coupée). Le seul appel réseau part vers l'API publique d'Open Food Facts au moment d'un scan. Permissions : caméra, internet, vibration.
+<img src="docs/icons/lock.svg" width="20" alt="" align="left">
 
-## Compiler
+Aucun compte, aucune publicité, aucune télémétrie : celle de ML Kit est désactivée. Le seul appel réseau est adressé à l'API publique d'Open Food Facts lors d'un scan. Permissions demandées : caméra, internet et vibration.
 
-JDK 17+ et le SDK Android 37.2.
+## Compilation
+
+Prérequis : JDK 17 ou supérieur et SDK Android 37.2.
 
 ```powershell
 .\gradlew.bat assembleDebug
@@ -49,8 +50,12 @@ JDK 17+ et le SDK Android 37.2.
 adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
-Pour un APK release : copie `keystore.properties.example` en `keystore.properties` (ignoré par git) et indique ta clé. Sans ce fichier, `assembleRelease` refuse de signer. Garde toujours la même clé et augmente `versionCode` : les mises à jour s'installent alors par-dessus sans perdre la collection.
+Pour un APK release, copier `keystore.properties.example` en `keystore.properties` (ignoré par git) et y renseigner la clé de signature. Sans ce fichier, `assembleRelease` refuse de signer. Utiliser toujours la même clé et incrémenter `versionCode` permet d'installer les mises à jour sans perte de données.
+
+## Stack technique
+
+Kotlin, Jetpack Compose, CameraX, ML Kit Barcode Scanning, Room, DataStore, OkHttp, kotlinx.serialization, Coil.
 
 ## Licences
 
-Police [Unbounded](app/src/main/assets/OFL.txt) sous SIL Open Font License 1.1. Données produits © Open Food Facts, sous ODbL.
+Police [Unbounded](app/src/main/assets/OFL.txt) sous SIL Open Font License 1.1. Données produits © Open Food Facts, sous licence ODbL.
