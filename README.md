@@ -78,5 +78,3 @@ Kotlin, Jetpack Compose, CameraX, ML Kit Barcode Scanning, Room, DataStore, OkHt
 Code sous [PolyForm Noncommercial 1.0.0](LICENSE.md) : libre de l'étudier, le modifier et le redistribuer, sauf pour un usage commercial.
 
 Police [Unbounded](app/src/main/assets/OFL.txt) sous SIL Open Font License 1.1. Données produits © Open Food Facts, sous licence ODbL.
-
-Android est une marque de Google LLC. Le robot Android est reproduit ou modifié à partir d'une œuvre créée et partagée par Google, et utilisé selon les termes de la licence Creative Commons Attribution 3.0.
