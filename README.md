@@ -16,7 +16,7 @@ Chaque produit scanné est identifié par son code-barres, noté, puis ajouté �
 
 <br>
 
-<a href="docs/demo.mp4"><img src="docs/demo.jpg" width="720" alt="Vidéo de présentation de Dexlicious"></a>
+https://github.com/user-attachments/assets/5860652c-4266-4fdd-88cf-42f66d252e00
 
 </div>
 
