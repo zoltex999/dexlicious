@@ -15,11 +15,11 @@ import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
-class OffApi(userAgent: String = USER_AGENT) {
+class OffApi {
     private val client = OkHttpClient.Builder()
         .callTimeout(6, TimeUnit.SECONDS)
         .addInterceptor { chain ->
-            chain.proceed(chain.request().newBuilder().header("User-Agent", userAgent).build())
+            chain.proceed(chain.request().newBuilder().header("User-Agent", USER_AGENT).build())
         }
         .build()
 
@@ -67,8 +67,8 @@ class OffApi(userAgent: String = USER_AGENT) {
         continuation.invokeOnCancellation { cancel() }
     }
 
-    companion object {
-        const val USER_AGENT = "Dexlicious/1.0 (github.com/zoltex999/dexlicious)"
+    private companion object {
+        const val USER_AGENT = "Dexlicious/1.3 (github.com/zoltex999/dexlicious)"
         private const val BASE_URL = "https://world.openfoodfacts.org"
         private const val FIELDS = "code,product_name,product_name_fr,product_name_en,product_name_de,brands,image_front_url,image_url,categories_tags"
 

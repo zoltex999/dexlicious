@@ -13,3 +13,7 @@ maquette*.html
 task_plan.md
 findings.md
 progress.md
+keystore.properties
+*.apk
+*.aab
+contexte-claude.md

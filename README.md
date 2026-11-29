@@ -52,19 +52,24 @@ Sans câble : copie l'APK sur le téléphone, ouvre-le avec Mes fichiers et auto
 
 L’APK debug est signé avec le keystore debug standard (`%USERPROFILE%\.android\debug.keystore`).
 
-L’APK release est signé avec ta propre clé, rangée hors du projet dans `%USERPROFILE%\.android\dexlicious-release.jks`. Crée-la une fois (keytool demande le mot de passe) :
+L’APK release est signé avec ta propre clé, rangée hors du projet dans `%USERPROFILE%\.keystores\dexlicious-release.jks`. Crée-la une fois (keytool demande le mot de passe) :
 
 ```powershell
-& "C:\Program Files\Eclipse Adoptium\jdk-21.0.12.8-hotspot\bin\keytool.exe" -genkeypair -keystore "$env:USERPROFILE\.android\dexlicious-release.jks" -alias dexlicious -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=Dexlicious"
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.keystores" | Out-Null; & "C:\Program Files\Eclipse Adoptium\jdk-21.0.12.8-hotspot\bin\keytool.exe" -genkeypair -v -keystore "$env:USERPROFILE\.keystores\dexlicious-release.jks" -alias dexlicious -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Zoltex"
 ```
 
-Ajoute ensuite la ligne `DEX_KEYSTORE_PASSWORD=ton_mot_de_passe` dans `%USERPROFILE%\.gradle\gradle.properties` (jamais dans le projet), puis :
+Copie ensuite `keystore.properties.example` en `keystore.properties` à la racine du projet (ignoré par git) et remplis le chemin, l’alias et le mot de passe. Sans ce fichier, `assembleRelease` échoue avec un message clair au lieu de signer avec la clé debug.
 
 ```powershell
 .\gradlew.bat assembleRelease
 ```
 
-Sauvegarde le fichier `.jks` et son mot de passe : sans eux, une mise à jour demande de désinstaller l’app, ce qui efface toute la collection. Augmente `versionCode` dans `app/build.gradle.kts` à chaque nouvelle version.
+Pour que les mises à jour s’installent par-dessus sans perdre la collection :
+
+- garde le même `applicationId` (`com.zoltex.dexlicious`) ;
+- signe toujours avec la même clé : sauvegarde le `.jks` et son mot de passe ;
+- augmente `versionCode` dans `app/build.gradle.kts` à chaque version ;
+- si la base Room change, monte sa version et ajoute une migration explicite (le schéma exporté est dans `app/schemas`).
 
 ## Langues, thèmes et widget
 
