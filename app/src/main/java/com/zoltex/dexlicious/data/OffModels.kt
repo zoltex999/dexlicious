@@ -12,7 +12,6 @@ data class OffResponse(
 
 @Serializable
 data class OffProduct(
-    val code: String? = null,
     @SerialName("product_name") val productName: String? = null,
     @SerialName("product_name_fr") val productNameFr: String? = null,
     @SerialName("product_name_en") val productNameEn: String? = null,

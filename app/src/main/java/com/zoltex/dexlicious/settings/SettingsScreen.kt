@@ -1,8 +1,6 @@
 package com.zoltex.dexlicious.settings
 
-import android.app.Activity
 import android.content.Context
-import android.content.ContextWrapper
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -14,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -48,6 +47,7 @@ import com.zoltex.dexlicious.data.AccentColor
 import com.zoltex.dexlicious.data.CardSize
 import com.zoltex.dexlicious.data.Layout
 import com.zoltex.dexlicious.data.ThemeMode
+import com.zoltex.dexlicious.findActivity
 import com.zoltex.dexlicious.ui.components.ButtonStyle
 import com.zoltex.dexlicious.ui.components.DexIcons
 import com.zoltex.dexlicious.ui.components.DexModal
@@ -163,7 +163,7 @@ fun SettingsScreen(viewModel: CollectionViewModel, onBack: () -> Unit, onCleared
                 }
                 FullButton(stringResource(R.string.clear_collection), { confirm = true }, ButtonStyle.Danger)
             }
-            Spacer(Modifier.padding(top = 4.dp))
+            Spacer(Modifier.height(4.dp))
             BasicText(
                 stringResource(R.string.source),
                 style = Type.BodySmall.copy(color = Tokens.Muted, fontSize = 11.sp, textAlign = TextAlign.Center),
@@ -217,7 +217,7 @@ private fun AccentPicker(selected: AccentColor, onSelect: (AccentColor) -> Unit)
 }
 
 @Composable
-private fun languageName(tag: String): String = stringResource(
+internal fun languageName(tag: String): String = stringResource(
     when (tag) {
         "en" -> R.string.lang_en
         "de" -> R.string.lang_de
@@ -228,10 +228,4 @@ private fun languageName(tag: String): String = stringResource(
 private fun switchLanguage(context: Context, tag: String) {
     AppLocale.choose(context, tag)
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) context.findActivity()?.recreate()
-}
-
-private tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
 }

@@ -33,7 +33,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
@@ -48,9 +47,7 @@ import com.zoltex.dexlicious.ui.theme.Type
 fun <T : Any> DexSheet(
     state: T?,
     onDismiss: () -> Unit,
-    modifier: Modifier = Modifier,
     heightFraction: Float? = null,
-    scrim: Color = Tokens.Scrim,
     content: @Composable ColumnScope.(T) -> Unit,
 ) {
     var last by remember { mutableStateOf(state) }
@@ -67,7 +64,7 @@ fun <T : Any> DexSheet(
             Box(
                 Modifier
                     .fillMaxSize()
-                    .background(scrim)
+                    .background(Tokens.Scrim)
                     .pointerInput(Unit) { detectTapGestures { onDismiss() } },
             )
         }
@@ -79,7 +76,7 @@ fun <T : Any> DexSheet(
         ) {
             val shape = RoundedCornerShape(topStart = Tokens.RadiusSheet, topEnd = Tokens.RadiusSheet)
             Column(
-                modifier = modifier
+                modifier = Modifier
                     .fillMaxWidth()
                     .let { if (heightFraction != null) it.fillMaxHeight(heightFraction) else it }
                     .background(Tokens.Surface1, shape)

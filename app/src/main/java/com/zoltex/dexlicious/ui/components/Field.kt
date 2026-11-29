@@ -43,7 +43,6 @@ fun DexField(
     singleLine: Boolean = true,
     minHeight: Dp = 46.dp,
     focusRequester: FocusRequester? = null,
-    imeAction: ImeAction = ImeAction.Done,
     onFocusLost: () -> Unit = {},
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -56,7 +55,7 @@ fun DexField(
         singleLine = singleLine,
         textStyle = Type.Body,
         cursorBrush = SolidColor(Tokens.Accent),
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = imeAction),
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
         modifier = modifier
             .fillMaxWidth()

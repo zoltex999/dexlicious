@@ -1,6 +1,5 @@
 package com.zoltex.dexlicious.ui.components
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -67,7 +66,6 @@ fun ProductPhoto(path: String?, modifier: Modifier = Modifier) {
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ProductCard(product: Product, size: CardSize, onClick: () -> Unit, onLongClick: () -> Unit) {
     val small = size == CardSize.SMALL
@@ -112,7 +110,6 @@ fun ProductCard(product: Product, size: CardSize, onClick: () -> Unit, onLongCli
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ProductRow(product: Product, subtitle: String, onClick: () -> Unit, onLongClick: () -> Unit) {
     Column {

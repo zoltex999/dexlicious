@@ -72,7 +72,10 @@ object DexIcons {
     val Camera = icon("camera", paths = arrayOf("M4 8h3l2-3h6l2 3h3v11H4z", circle(12f, 13f, 3.5f)))
     val Up = icon("up", paths = arrayOf("M6 15l6-6 6 6"))
     val Scan = icon("scan", paths = arrayOf("M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M8 9v6M11 9v6M14 9v6M17 9v6"))
-    private fun gearOutline(teeth: Int = 8, outer: Float = 9.6f, inner: Float = 7.3f): String {
+    private fun gearOutline(): String {
+        val teeth = 8
+        val outer = 9.6f
+        val inner = 7.3f
         val step = 2 * PI / teeth
         fun point(radius: Float, angle: Double) =
             "${"%.2f".format(Locale.ROOT, 12 + radius * cos(angle))} ${"%.2f".format(Locale.ROOT, 12 + radius * sin(angle))}"
@@ -120,7 +123,7 @@ object DexIcons {
     val Undo = icon("undo", paths = arrayOf("M9 14L4 9l5-5", "M4 9h10a6 6 0 0 1 0 12h-3"))
 
     private const val STAR = "M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"
-    val StarFilled: ImageVector = ImageVector.Builder("star_filled", 24.dp, 24.dp, 24f, 24f)
+    val StarFilled = ImageVector.Builder("star_filled", 24.dp, 24.dp, 24f, 24f)
         .addPath(
             pathData = addPathNodes(STAR),
             fill = SolidColor(Color.White),

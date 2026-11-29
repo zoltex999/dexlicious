@@ -122,7 +122,7 @@ class ScanViewModel(
         active = value
         if (value) startCooldown()
         if (!value) _state.update { it.copy(torch = false) }
-        refresh()
+        updateAnalyzing()
     }
 
     fun toggleTorch() = _state.update { it.copy(torch = !it.torch) }
@@ -134,7 +134,7 @@ class ScanViewModel(
         lastCode = code
         busy = true
         _state.update { it.copy(unreadable = false) }
-        refresh()
+        updateAnalyzing()
         feedback()
         viewModelScope.launch { resolve(code) }
     }
@@ -144,7 +144,7 @@ class ScanViewModel(
         val existing = repository.findByBarcode(code)
         if (existing != null) {
             busy = false
-            refresh()
+            updateAnalyzing()
             _events.emit(ScanEvent.OpenProduct(existing.id))
             return
         }
@@ -160,7 +160,7 @@ class ScanViewModel(
             }
         }
         busy = false
-        refresh()
+        updateAnalyzing()
     }
 
     private suspend fun onFound(found: OffFound) {
@@ -219,7 +219,7 @@ class ScanViewModel(
             saving = false
             showBanner(product)
             startCooldown()
-            refresh()
+            updateAnalyzing()
         }
     }
 
@@ -229,7 +229,7 @@ class ScanViewModel(
         if (sheet is ScanSheet.Found) viewModelScope.launch { repository.discardPending(sheet.draft.photo) }
         _state.update { it.copy(sheet = null) }
         startCooldown()
-        refresh()
+        updateAnalyzing()
     }
 
     fun manualFromSheet() {
@@ -241,7 +241,7 @@ class ScanViewModel(
         }
         _state.update { it.copy(sheet = null) }
         startCooldown()
-        refresh()
+        updateAnalyzing()
         viewModelScope.launch { openManual(ManualDraft(barcode = barcode), null) }
     }
 
@@ -377,7 +377,7 @@ class ScanViewModel(
         cooldownUntil = SystemClock.elapsedRealtime() + COOLDOWN_MS
     }
 
-    private fun refresh() {
+    private fun updateAnalyzing() {
         val enabled = active && !busy && _state.value.sheet == null
         if (enabled == analyzing) return
         analyzing = enabled

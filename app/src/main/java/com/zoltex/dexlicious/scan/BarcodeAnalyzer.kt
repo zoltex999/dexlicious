@@ -31,8 +31,8 @@ class BarcodeAnalyzer(
         val input = InputImage.fromMediaImage(media, image.imageInfo.rotationDegrees)
         scanner.process(input)
             .addOnSuccessListener { codes ->
-                val value = codes.firstNotNullOfOrNull { code -> code.rawValue?.takeIf { it.isValidCode() } }
-                if (value != null && isEnabled()) onCode(value)
+                val barcode = codes.firstNotNullOfOrNull { code -> code.rawValue?.takeIf { it.isValidCode() } }
+                if (barcode != null && isEnabled()) onCode(barcode)
             }
             .addOnCompleteListener {
                 busy.set(false)

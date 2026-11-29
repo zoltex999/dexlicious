@@ -41,7 +41,7 @@ object Dex {
         return (count / 100 + 1) * 100
     }
 
-    fun previousMilestone(count: Int): Int {
+    private fun previousMilestone(count: Int): Int {
         if (count < firstMilestones.first()) return 0
         firstMilestones.lastOrNull { it <= count && count < 200 }?.let { return it }
         return count / 100 * 100

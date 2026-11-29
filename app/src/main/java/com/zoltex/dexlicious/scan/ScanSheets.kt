@@ -39,7 +39,7 @@ import com.zoltex.dexlicious.ui.theme.Tokens
 import com.zoltex.dexlicious.ui.theme.Type
 import java.io.File
 
-val DexOnPhoto = Type.Dex.copy(
+private val DexOnPhoto = Type.Dex.copy(
     fontSize = 15.sp,
     shadow = Shadow(color = Color.Black.copy(alpha = 0.55f), blurRadius = 10f),
 )
@@ -58,8 +58,7 @@ fun HeroPhoto(
         modifier
             .fillMaxWidth()
             .height(height)
-            .clip(shape)
-            .background(Tokens.Surface2, shape),
+            .clip(shape),
     ) {
         ProductPhoto(photoPath, Modifier.matchParentSize())
         BasicText(
@@ -121,7 +120,7 @@ fun ColumnScope.FoundSheetContent(draft: FoundDraft, onRate: (Int) -> Unit, onCh
 }
 
 @Composable
-fun ColumnScope.MessageSheetContent(
+fun MessageSheetContent(
     icon: ImageVector,
     title: String,
     primary: String,

@@ -27,11 +27,11 @@ import com.zoltex.dexlicious.ui.theme.Tokens
 import kotlinx.coroutines.launch
 
 @Composable
-fun Stars(rating: Int, size: Dp, modifier: Modifier = Modifier, color: Color = Tokens.Accent, gap: Dp = 2.dp) {
+fun Stars(rating: Int, size: Dp, modifier: Modifier = Modifier, color: Color = Tokens.Accent) {
     val description = stringResource(R.string.cd_stars, rating)
     Row(
         modifier = modifier.clearAndSetSemantics { contentDescription = description },
-        horizontalArrangement = Arrangement.spacedBy(gap),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         repeat(5) { index -> StarGlyph(filled = index < rating, size = size, color = color) }
     }
@@ -60,7 +60,7 @@ fun RatingInput(
     val scales = remember { List(5) { Animatable(1f) } }
     Row(
         modifier = modifier.alpha(if (enabled) 1f else 0.4f),
-        horizontalArrangement = Arrangement.spacedBy(gap),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         repeat(5) { index ->

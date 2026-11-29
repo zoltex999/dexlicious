@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -19,12 +20,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zoltex.dexlicious.R
 import com.zoltex.dexlicious.ui.theme.Tokens
@@ -33,7 +34,7 @@ import com.zoltex.dexlicious.ui.theme.Type
 data class ToggleItem(val label: String, val selected: Boolean, val onClick: () -> Unit)
 
 @Composable
-fun DexToggle(item: ToggleItem, modifier: Modifier = Modifier) {
+private fun DexToggle(item: ToggleItem, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(Tokens.RadiusToggle)
     Box(
         modifier = modifier
@@ -67,7 +68,7 @@ fun ToggleGrid(items: List<ToggleItem>, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun DexSwitch(checked: Boolean) {
+private fun DexSwitch(checked: Boolean) {
     val shape = RoundedCornerShape(12.dp)
     Box(
         modifier = Modifier
@@ -109,7 +110,7 @@ fun Divider() {
     Spacer(
         Modifier
             .fillMaxWidth()
-            .size(height = 1.dp, width = 0.dp)
+            .height(1.dp)
             .background(Tokens.Line),
     )
 }

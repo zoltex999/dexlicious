@@ -16,7 +16,7 @@ private fun unbounded(weight: FontWeight) = Font(
     variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)),
 )
 
-val Unbounded = FontFamily(
+private val Unbounded = FontFamily(
     unbounded(FontWeight.Medium),
     unbounded(FontWeight.SemiBold),
     unbounded(FontWeight.Bold),

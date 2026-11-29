@@ -1,9 +1,8 @@
 package com.zoltex.dexlicious.ui.components
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -33,25 +32,22 @@ import androidx.compose.ui.unit.dp
 import com.zoltex.dexlicious.ui.theme.Tokens
 import com.zoltex.dexlicious.ui.theme.Type
 
-@OptIn(ExperimentalFoundationApi::class)
 fun Modifier.pressable(
     enabled: Boolean = true,
     role: Role = Role.Button,
     label: String? = null,
-    onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit,
 ): Modifier = composed {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     this
         .alpha(if (pressed) 0.72f else 1f)
-        .combinedClickable(
+        .clickable(
             interactionSource = source,
             indication = null,
             enabled = enabled,
             role = role,
             onClickLabel = label,
-            onLongClick = onLongClick,
             onClick = onClick,
         )
 }

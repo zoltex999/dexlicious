@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zoltex.dexlicious.AppLocale
 import com.zoltex.dexlicious.R
+import com.zoltex.dexlicious.settings.languageName
 import com.zoltex.dexlicious.ui.components.DexIcon
 import com.zoltex.dexlicious.ui.components.DexIcons
 import com.zoltex.dexlicious.ui.components.Flag
@@ -100,13 +101,7 @@ fun OnboardingScreen(onDone: (String) -> Unit) {
 @Composable
 private fun LanguageRow(tag: String, selected: Boolean, onSelect: () -> Unit) {
     val reduceMotion = LocalReduceMotion.current
-    val name = stringResource(
-        when (tag) {
-            "en" -> R.string.lang_en
-            "de" -> R.string.lang_de
-            else -> R.string.lang_fr
-        },
-    )
+    val name = languageName(tag)
     val border by animateColorAsState(
         if (selected) Tokens.Accent else Tokens.Line,
         if (reduceMotion) snap() else tween(200),
