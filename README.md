@@ -8,7 +8,7 @@
 
 Chaque produit scanné est identifié par son code-barres, noté, puis ajouté à une collection numérotée. Sans compte, sans publicité : les données restent sur l'appareil.
 
-![Version](https://img.shields.io/badge/version-1.3-FFAE7A)
+[![Version](https://img.shields.io/github/v/release/zoltex999/dexlicious?label=version&color=FFAE7A)](https://github.com/zoltex999/dexlicious/releases)
 ![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-UI-4285F4?logo=jetpackcompose&logoColor=white)
@@ -41,6 +41,14 @@ https://github.com/user-attachments/assets/5860652c-4266-4fdd-88cf-42f66d252e00
 <img src="docs/icons/lock.svg" width="32" alt="" align="left">
 
 Aucun compte, aucune publicité, aucune télémétrie : celle de ML Kit est désactivée. Le seul appel réseau est adressé à l'API publique d'Open Food Facts lors d'un scan. Permissions demandées : caméra, internet et vibration.
+
+## Installation
+
+1. Télécharger `Dexlicious-1.3.apk` depuis la [dernière release](https://github.com/zoltex999/dexlicious/releases/latest) sur le téléphone (Android 8 ou plus récent).
+2. Ouvrir le fichier et autoriser l'installation quand Android le demande.
+3. Choisir la langue, puis autoriser la caméra au premier scan.
+
+Une nouvelle version s'installe par-dessus la précédente sans perte de données. L'app ne se met jamais à jour automatiquement.
 
 ## Compilation
 
