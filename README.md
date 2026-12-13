@@ -21,7 +21,7 @@ Chaque produit scanné est identifié par son code-barres, noté, puis ajouté �
 
 <br>
 
-https://github.com/user-attachments/assets/5860652c-4266-4fdd-88cf-42f66d252e00
+<img src="docs/store/strip.png" width="100%" alt="Scanne ce que tu manges, note chaque trouvaille et complète ton dex">
 
 </div>
 
